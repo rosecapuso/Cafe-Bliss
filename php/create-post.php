@@ -1,6 +1,4 @@
 <?php
-session_start();
-
 if (isset($_POST['create'])) {
   if (empty($_POST['new_post'])) {
     echo "empty post";
@@ -10,7 +8,7 @@ if (isset($_POST['create'])) {
     $sql->bind_param('ss', $content, $_SESSION['user_id']);
     if ($sql->execute()) {
       echo "post created succesfully";
-      header("Location:index.php");
+      header("Location: index.php");
       exit();
     } else echo "post create failed";
   }

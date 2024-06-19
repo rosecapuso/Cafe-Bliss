@@ -53,7 +53,7 @@ include('php/login-signup.php');
 
            <!--Login-->
             <div class="login-form">
-                <form action="#" method="post">
+                <form action="" method="post">
                     <h2>Login</h2>
 
                     <div class="input-box">
@@ -87,7 +87,7 @@ include('php/login-signup.php');
 
             <!--Signin-->
             <div class="signup-form">
-                <form action="#" method="post">
+                <form action="" method="post">
                     <h2>Signup</h2>
 
                     <div class="input-box">

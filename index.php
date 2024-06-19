@@ -1,8 +1,9 @@
 <?php
 session_start();
-include ('php/Conn.php');
-include ('php/create-post.php');
-if (!isset($_SESSION['user'])) {
+include('php/Conn.php');
+include('php/create-post.php');
+
+if (!isset($_SESSION['user_id'])) {
   header("Location:intro.php");
   exit;
 }
@@ -18,16 +19,10 @@ if (!isset($_SESSION['user'])) {
   <title>Document</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Candal&family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
-    rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-    crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Candal&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="styles/home.css">
 
 </head>
@@ -41,9 +36,7 @@ if (!isset($_SESSION['user'])) {
       <a class="pe-4 me-3 navbar-brand logo" href="/">Mechi<span>Connect</span></a>
 
       <!--Menubar-->
-      <button class="menubar navbar-toggler" type="button" data-bs-toggle="collapse"
-        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
-        aria-label="Toggle navigation">
+      <button class="menubar navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
 
@@ -53,8 +46,7 @@ if (!isset($_SESSION['user'])) {
         <!--Searchbox-->
         <div class="pt-2 pb-2">
           <div class="d-flex input-group bg-light searchbox">
-            <input type="text" class="expand searchbox form-control" id="searchbox" placeholder="Search.."
-              aria-label="Recipient's username" aria-describedby="basic-addon2">
+            <input type="text" class="expand searchbox form-control" id="searchbox" placeholder="Search.." aria-label="Recipient's username" aria-describedby="basic-addon2">
             <div class="input-group-append">
               <button class="ms-2 btn btn-light rounded-circle" type="button">
                 <i class="fa-solid fa-magnifying-glass"></i>
@@ -121,10 +113,9 @@ if (!isset($_SESSION['user'])) {
 
       <!-- PostBox Section -->
       <form class="postbox m-3 p-3 ms-3 mt-3 hidden" method="post" action="#" id="postForm">
-        <textarea placeholder="Write your new post..." class="form-control" name="new_post" id="new_post" cols="30"
-          rows="5"></textarea>
+        <textarea placeholder="Write your new post..." class="form-control" name="new_post" id="new_post" cols="30" rows="5"></textarea>
         <div class="button-group mt-2 text-end">
-          <span  class="btn text-light" id="postButton">
+          <span class="btn text-light" id="postButton">
             <i class="far fa-pen-to-square"></i>
             <input type="submit" name="create" class="btn text-light" id="postButton" value="Post">
           </span>
@@ -137,12 +128,12 @@ if (!isset($_SESSION['user'])) {
 
       <!-- Create post successful notification section -->
       <!-- <div id="createPostSuccess" class="m-3 alert alert-success hidden"> -->
-        <!-- New post created successfully -->
+      <!-- New post created successfully -->
       <!-- </div> -->
 
       <!-- Empty post alert -->
       <!-- <div id="emptyPostAlert" class="m-3 alert alert-danger hidden" role="alert"> -->
-        <!-- Post box is empty. Please write something before posting. -->
+      <!-- Post box is empty. Please write something before posting. -->
       <!-- </div> -->
 
       <!-- UserPosts Section -->
@@ -151,11 +142,11 @@ if (!isset($_SESSION['user'])) {
         <!--User's post-->
 
         <?php
-    $sql = "SELECT * FROM post INNER JOIN user ORDER BY post_date DESC";
-    $result = $conn->query($sql);
+        $sql = "SELECT * FROM post INNER JOIN user ORDER BY post_date DESC";
+        $result = $conn->query($sql);
 
-    if ($result->num_rows > 0) {
-        while ($row = $result->fetch_assoc()) {
+        if ($result->num_rows > 0) {
+          while ($row = $result->fetch_assoc()) {
             echo '<div class="post m-3 rounded bg-light">';
             echo '<div class="profile px-3 pt-3">';
             echo '<img src="https://picsum.photos/200?' . $row['post_id'] . '" class="rounded-circle" width="40" height="40">';
@@ -174,17 +165,17 @@ if (!isset($_SESSION['user'])) {
             echo $row['post_content'];
             echo '</div>';
             echo '<div class="postmenu rounded p-2">';
-            echo '<button class="btn px-3 text-light border border-white rounded-pill">0 <i class="ms-2 fa-lg fa-regular fa-circle-up"></i></button>';
+            echo '<button onclick="upvote()" class="btn px-3 text-light border border-white rounded-pill">0 <i class="ms-2 fa-lg fa-regular fa-circle-up"></i></button>';
             echo '<button class="ms-2 btn px-3 text-light border border-white rounded-pill">0 <i class="ms-2 fa-regular fa-circle-down"></i></button>';
             echo '<button class="btn text-light"><i class="fa-regular fa-comment"></i></button>';
             echo '</div>';
             echo '</div>';
+          }
         }
-    }
-?>
+        ?>
 
 
-        
+
         <!-- Other user posts -->
         <div class="post m-3 rounded bg-light">
           <div class="profile px-3 pt-3">
@@ -204,12 +195,12 @@ if (!isset($_SESSION['user'])) {
           </div>
           <hr>
           <div class="pt-2 pb-4 px-2 userpost">
-            
+
             Chippi Chippi Chappa Chappa-<br>
             (Other user post appear here)
           </div>
           <div class="postmenu rounded p-2">
-            <button class="btn text-light "><i class="fa-regular fa-circle-up"></i></button>
+            <button class="btn text-light"><i class="fa-regular fa-circle-up"></i></button>
             <button class="btn text-light"><i class="fa-regular fa-circle-down"></i></button>
             <button class="btn text-light"><i class="fa-regular fa-comment"></i></button>
           </div>
@@ -217,22 +208,22 @@ if (!isset($_SESSION['user'])) {
       </div>
     </div>
 
-        <!-- Events Section -->
-        <div class="col-4 newsection">
-          <div class="Newsbar rounded text-light p-1 ms-4 me-4 mt-4">Events</div>
-          <div class="News p-3 ms-4 me-4 ">
-            <div class="oneNews bg-light border rounded p-2">
-              <a href="#" class="more">
-                <img src="images/news.png" width="350" /> <br>Tej will buy Mechi Campus
-              </a>
-            </div>
-            <div class="More pt-2">
-              <a href="#">
-                More <i class="fa-solid fa-caret-down"></i>
-              </a>
-            </div>
-          </div>
+    <!-- Events Section -->
+    <div class="col-4 newsection">
+      <div class="Newsbar rounded text-light p-1 ms-4 me-4 mt-4">Events</div>
+      <div class="News p-3 ms-4 me-4 ">
+        <div class="oneNews bg-light border rounded p-2">
+          <a href="#" class="more">
+            <img src="images/news.png" width="350" /> <br>Tej will buy Mechi Campus
+          </a>
         </div>
+        <div class="More pt-2">
+          <a href="#">
+            More <i class="fa-solid fa-caret-down"></i>
+          </a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <script>
@@ -249,43 +240,48 @@ if (!isset($_SESSION['user'])) {
       createButton.classList.toggle('hidden');
     }
 
-    createButton.addEventListener('click', function (event) {
+    createButton.addEventListener('click', function(event) {
       event.preventDefault(); // Prevent the default form submission behavior
       togglePostForm();
     });
 
+    function upvote(postId) {
+      fetch(`/php/upvote_api.php?post_id=${postId}`, {
+        method: "POST"
+      });
+    }
+
     // cancelButton.addEventListener('click', function () {
-      // togglePostForm();
-      // document.getElementById('new_post').value = '';
-      // emptyPostAlert.classList.add('hidden'); // Hide empty post alert if visible
+    // togglePostForm();
+    // document.getElementById('new_post').value = '';
+    // emptyPostAlert.classList.add('hidden'); // Hide empty post alert if visible
     // });
 
     // postButton.addEventListener('click', function (event) {
-      // event.preventDefault(); // Prevent the default form submission behavior
+    // event.preventDefault(); // Prevent the default form submission behavior
 
-      // Check if the post box is empty
-      //if (newPostTextArea.value.trim() === '') {
-        // Show the empty post alert
-      //  emptyPostAlert.classList.remove('hidden');
-      //  return; // Exit the function if the post box is empty
-      //} else {
-        // Hide empty post alert if visible
-      //  emptyPostAlert.classList.add('hidden');
+    // Check if the post box is empty
+    //if (newPostTextArea.value.trim() === '') {
+    // Show the empty post alert
+    //  emptyPostAlert.classList.remove('hidden');
+    //  return; // Exit the function if the post box is empty
+    //} else {
+    // Hide empty post alert if visible
+    //  emptyPostAlert.classList.add('hidden');
 
-        // Show the create post successful notification
-      //  createPostSuccess.classList.remove('hidden');
+    // Show the create post successful notification
+    //  createPostSuccess.classList.remove('hidden');
 
-        // Clear the post box
-      //  newPostTextArea.value = '';
+    // Clear the post box
+    //  newPostTextArea.value = '';
 
-        // Hide the notification after 3 seconds
-        // setTimeout(function () {
-          // createPostSuccess.classList.add('hidden');
-          // togglePostForm(); // Hide the post box and show the create button
-        // }, 2000);
-      // }
+    // Hide the notification after 3 seconds
+    // setTimeout(function () {
+    // createPostSuccess.classList.add('hidden');
+    // togglePostForm(); // Hide the post box and show the create button
+    // }, 2000);
+    // }
     // });
-
   </script>
 
   <!-- cev <br> brnfr <br> rfrk <br> brjfr <br>rkbfe <br> rbfjr <br> rbf <br> rbfr <br> rjfkr <br> rfkr rhfr <br> rhifr <br> brfjr <br> rbjkfhr <br> -->
