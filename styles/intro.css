@@ -1,0 +1,275 @@
+* {
+    margin: 0;
+    padding:0;
+    box-sizing: border-box;
+    font-family: 'Candal',serif;
+}
+
+a{
+    text-decoration: none;
+}
+
+button{
+    background: none;
+    border: none;
+    outline: none;
+}
+
+.headings{
+    position: fixed;
+    height: 80px;
+    width: 100%;
+    z-index: 100;
+    padding: 0 20px;
+
+}
+
+.navi{
+    max-width: 1250px;
+    width: 100%;
+    margin: 0 auto;
+    color:aliceblue;
+}
+
+.navi,
+.navi-items {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.Mechi-logo{
+    font-size: 30px;
+    color: aliceblue;
+}
+
+.Mechi-logo span{
+    color: #8af1e8;
+}
+
+.navi-items {
+    list-style-type: none;
+    font-size: 20px;
+}
+
+.navi-link:hover{
+    color:aqua;
+}
+
+.login-button {
+    color: white;
+    padding: 6px 24px;
+    border: 2px solid white;
+    background: transparent;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.login-button:active {
+    transform: scale(0.98);
+}
+
+.home{
+    width: 100%;
+    height: 100vh;
+    background-image: linear-gradient(rgba(0,0,0,0.3),rgba(0,0,0,0.3)),url(/images/bg.png);
+    background-size: cover;
+    background-position: center;
+    font-size: 15px;
+}
+
+.home::before{
+    content: "";
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0,0,0,0.3);
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.5s ease-out;
+}
+
+.home.show::before{
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.introduction {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 25px;
+    text-align: center;
+    width: 80%; /* Adjust the width as needed */
+    max-width: 1100px; /* Optionally set a max-width to prevent it from becoming too wide */
+}
+
+.introduction button{
+    color: white;
+    padding: 10px 24px;
+    border: 3px solid white;
+    background: transparent;
+    border-radius: 6px;
+    margin-top: 30px;
+    font-size: 35px;
+}
+
+.introduction button:active {
+    transform: scale(0.98);
+}
+
+.error-message {
+    color: red;
+}
+
+.form-container {
+    position: fixed;
+    max-width: 380px;
+    width: 100%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%) scale(1.1);
+    z-index: 101;
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: rgba(0,0,0,0.1);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s ease-out;
+}
+
+.home.show .form-container{
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%,-50%) scale(1);
+}
+
+.form-container h2{
+    font-size: 22px;
+    color: #3AAFA9;
+    text-align: center;
+    text-shadow: black;
+}
+
+.signup-form{
+    display: none;
+}
+
+.form-container.active .signup-form{
+    display: block;
+}
+
+.form-container.active .login-form{
+    display: none;
+}
+
+.form-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: black;
+    font-size: 22px;
+    opacity: 0.7;
+    cursor: pointer;
+}
+
+.input-box {
+    position: relative;
+    margin-top: 30px;
+    width: 100%;
+    height: 40px;
+}
+
+.input-box input{
+    height:100%;
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 0px 35px;
+    border-bottom: 2.5px solid grey;
+    color: gray;
+    transition: all 0.2s ease;
+}
+
+.input-box i{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 25px;
+    padding-bottom: 6px;
+}
+
+.input-box i.username,
+.input-box i.password,
+.input-box i.email{
+    left:0;
+    color: grey;
+}
+
+.input-box i.pw-hide{
+    right:0;
+    cursor: pointer;
+    color: grey;
+}
+
+.input-box input:focus {
+    border-color: #3AAFA9;
+}
+
+.input-box input:focus ~ i.username,
+.input-box input:focus ~ i.password,
+.input-box input:focus ~ i.pw-hide,
+.input-box input:focus ~ i.email 
+{
+    color: #3AAFA9;
+}
+
+.option-field {
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.form-container a{
+    color:#3AAFA9;
+    font-size: 13px;
+}
+
+.form-container a:hover {
+    text-decoration: underline;
+}
+
+.checkbox {
+    display: flex;
+    white-space: nowrap;
+    column-gap: 8px;;
+}
+
+.checkbox input{
+    accent-color: #3AAFA9;
+}
+
+.checkbox label{
+    color: black;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.form-container .login-button{
+    background: #3AAFA9;
+    margin-top: 30px;
+    width: 100%;
+    padding: 10px 0;
+    border-radius: 10px;
+}
+
+.signup{
+    font-size: 13px;
+    text-align: center;
+    margin-top: 15px;
+}
