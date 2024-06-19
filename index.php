@@ -174,8 +174,8 @@ if (!isset($_SESSION['user'])) {
             echo $row['post_content'];
             echo '</div>';
             echo '<div class="postmenu rounded p-2">';
-            echo '<button class="btn text-light "><i class="fa-regular fa-circle-up"></i></button>';
-            echo '<button class="btn text-light"><i class="fa-regular fa-circle-down"></i></button>';
+            echo '<button class="btn px-3 text-light border border-white rounded-pill">0 <i class="ms-2 fa-lg fa-regular fa-circle-up"></i></button>';
+            echo '<button class="ms-2 btn px-3 text-light border border-white rounded-pill">0 <i class="ms-2 fa-regular fa-circle-down"></i></button>';
             echo '<button class="btn text-light"><i class="fa-regular fa-comment"></i></button>';
             echo '</div>';
             echo '</div>';
