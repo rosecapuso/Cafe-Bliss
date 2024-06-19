@@ -38,7 +38,7 @@ if (!isset($_SESSION['user'])) {
     <div class="container-fluid">
 
       <!--Logo-->
-      <a class="pe-4 me-3 navbar-brand logo" href="#">Mechi<span>Connect</span></a>
+      <a class="pe-4 me-3 navbar-brand logo" href="/">Mechi<span>Connect</span></a>
 
       <!--Menubar-->
       <button class="menubar navbar-toggler" type="button" data-bs-toggle="collapse"
