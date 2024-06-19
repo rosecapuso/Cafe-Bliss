@@ -151,7 +151,7 @@ if (!isset($_SESSION['user'])) {
         <!--User's post-->
 
         <?php
-    $sql = "SELECT * FROM post ORDER BY post_date DESC";
+    $sql = "SELECT * FROM post INNER JOIN user ORDER BY post_date DESC";
     $result = $conn->query($sql);
 
     if ($result->num_rows > 0) {
