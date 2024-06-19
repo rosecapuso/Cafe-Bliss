@@ -32,7 +32,7 @@ $conn->query($sql);
 $sql= "CREATE TABLE IF NOT EXISTS  post(
     post_id int primary key Auto_increment,
     post_content text not null,
-    post_votes decimal(10,0),
+    post_votes decimal(10,0) DEFAULT 0,
     post_date date,
     user_id int,
     foreign key(user_id) references user(user_id)

@@ -165,8 +165,8 @@ if (!isset($_SESSION['user_id'])) {
             echo $row['post_content'];
             echo '</div>';
             echo '<div class="postmenu rounded p-2">';
-            echo '<button onclick="upvote()" class="btn px-3 text-light border border-white rounded-pill">0 <i class="ms-2 fa-lg fa-regular fa-circle-up"></i></button>';
-            echo '<button class="ms-2 btn px-3 text-light border border-white rounded-pill">0 <i class="ms-2 fa-regular fa-circle-down"></i></button>';
+            echo '<button onclick="upvote(' . $row["post_id"] . ')" class="btn px-3 text-light border border-white rounded-pill"> <span id="' . $row["post_id"] . '">'.$row["post_votes"].'</span> <i class="ms-2 fa-lg fa-regular fa-circle-up"></i></button>';
+            echo '<button class="ms-2 btn px-3 text-light border border-white rounded-pill">'.$row["postvotes"].'<i class="ms-2 fa-regular fa-circle-down"></i></button>';
             echo '<button class="btn text-light"><i class="fa-regular fa-comment"></i></button>';
             echo '</div>';
             echo '</div>';
@@ -248,7 +248,14 @@ if (!isset($_SESSION['user_id'])) {
     function upvote(postId) {
       fetch(`/php/upvote_api.php?post_id=${postId}`, {
         method: "POST"
+      }).then((res) => {
+        let element = document.getElementById(postId);
+        element.innerHTML = 1 + parseInt(element.innerHTML);
+      }).catch(error => {
+        alert("Failed to upvote");
       });
+
+
     }
 
     // cancelButton.addEventListener('click', function () {
