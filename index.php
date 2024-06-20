@@ -9,6 +9,7 @@ if (!isset($_SESSION['user_id'])) {
 }
 ?>
 
+sudo systemctl stop mysql
 
 <!DOCTYPE html>
 <html lang="en">
@@ -165,8 +166,9 @@ if (!isset($_SESSION['user_id'])) {
             echo $row['post_content'];
             echo '</div>';
             echo '<div class="postmenu rounded p-2">';
-            echo '<button onclick="upvote(' . $row["post_id"] . ')" class="btn px-3 text-light border border-white rounded-pill"> <span id="' . $row["post_id"] . '">'.$row["post_votes"].'</span> <i class="ms-2 fa-lg fa-regular fa-circle-up"></i></button>';
-            echo '<button class="ms-2 btn px-3 text-light border border-white rounded-pill">'.$row["postvotes"].'<i class="ms-2 fa-regular fa-circle-down"></i></button>';
+            echo '<button onclick="upvote(' . $row["post_id"] . ')" class="btn px-3 text-light border border-white rounded-pill"> <span id="up' . $row["post_id"] . '">' . $row["post_up_votes"] . '</span> <i class="ms-2 fa-lg fa-regular fa-circle-up"></i></button>';
+            echo '<button  onclick="downvote(' . $row["post_id"] . ')" class="ms-2 btn px-3 text-light border border-white rounded-pill"><span id=
+              "down'.$row["post_id"].'">' . $row["post_down_votes"] . '<i class="ms-2 fa-regular fa-circle-down"></i></button>';
             echo '<button class="btn text-light"><i class="fa-regular fa-comment"></i></button>';
             echo '</div>';
             echo '</div>';
@@ -249,13 +251,23 @@ if (!isset($_SESSION['user_id'])) {
       fetch(`/php/upvote_api.php?post_id=${postId}`, {
         method: "POST"
       }).then((res) => {
-        let element = document.getElementById(postId);
+        let element = document.getElementById(`up${postId}`);
         element.innerHTML = 1 + parseInt(element.innerHTML);
       }).catch(error => {
         alert("Failed to upvote");
       });
+    }
 
 
+    function downvote(postId) {
+      fetch(`/php/downvote_api.php?post_id=${postId}`, {
+        method: "POST"
+      }).then((res) => {
+        let element = document.getElementById(`down${postId}`);
+        element.innerHTML = parseInt(element.innerHTML) - 1;
+      }).catch(error => {
+        alert("Failed to upvote");
+      });
     }
 
     // cancelButton.addEventListener('click', function () {

@@ -6,7 +6,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   $post_id = $_GET['post_id'];
   $user_id = $_SESSION['user_id'];
 
-  $sql = "UPDATE post SET post_votes = post_votes + 1 WHERE post_id='$post_id'";
+  $sql = "UPDATE post SET post_up_votes = post_up_votes + 1 WHERE post_id='$post_id'";
   $result = $conn->query($sql);
   echo 'OK';
 }
