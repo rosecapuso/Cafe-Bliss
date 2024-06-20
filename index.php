@@ -156,7 +156,7 @@ sudo systemctl stop mysql
             echo '<button class="postmenumenu">';
             echo '<i class="fa-solid fa-ellipsis"></i>';
             echo '<ul class="postmenudrop">';
-            echo '<li><i class="fa-solid fa-pen-to-square"></i> &nbsp; Edit</li>';
+            echo '<li onclick="editPost(' . $row['post_id'] . ', \'' . $row['post_content'] . '\')"><i class="fa-solid fa-pen-to-square"></i> &nbsp; <span>Edit</li>';
             echo '<li><i class="fa-solid fa-trash"></i><a href="#" target="_self"> &nbsp; Delete</a></li>';
             echo '</ul>';
             echo '</button>';
@@ -168,7 +168,7 @@ sudo systemctl stop mysql
             echo '<div class="postmenu rounded p-2">';
             echo '<button onclick="upvote(' . $row["post_id"] . ')" class="btn px-3 text-light border border-white rounded-pill"> <span id="up' . $row["post_id"] . '">' . $row["post_up_votes"] . '</span> <i class="ms-2 fa-lg fa-regular fa-circle-up"></i></button>';
             echo '<button  onclick="downvote(' . $row["post_id"] . ')" class="ms-2 btn px-3 text-light border border-white rounded-pill"><span id=
-              "down'.$row["post_id"].'">' . $row["post_down_votes"] . '</span><i class="ms-2 fa-regular fa-circle-down"></i></button>';
+              "down' . $row["post_id"] . '">' . $row["post_down_votes"] . '</span><i class="ms-2 fa-regular fa-circle-down"></i></button>';
             echo '<button class="btn text-light"><i class="fa-regular fa-comment"></i></button>';
             echo '</div>';
             echo '</div>';
@@ -268,6 +268,25 @@ sudo systemctl stop mysql
       }).catch(error => {
         alert("Failed to upvote");
       });
+    }
+
+    function editPost(postId, default_value) {
+      let value = prompt("Edit post", default_value);
+
+      if (value) {
+        let formData = new FormData();
+        formData.append("new_content", value);
+
+        fetch(`/php/post_update_api.php?post_id=${postId}`, {
+            method: "POST",
+            body: formData
+          }).then((res) => {
+            window.location.reload()
+          })
+          .catch(error => {
+            alert("Edit failed");
+          });
+      }
     }
 
     // cancelButton.addEventListener('click', function () {
