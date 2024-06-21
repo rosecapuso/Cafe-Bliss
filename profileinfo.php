@@ -115,7 +115,7 @@ if (!isset($_SESSION['user_id'])) {
             <td>Following</td>
           </tr>
         </table>
-        <a href="profileinfo.php" class="edit-profile-btn btn btn-info text-light m-4"><i class="fa-solid fa-address-card"></i> Profile Info</a>
+        <a href="userprofile.php" class="edit-profile-btn btn btn-info text-light m-4"><i class="fa-solid fa-arrow-right-from-bracket"></i> Back</a>
       </div>
     </div>
 
@@ -170,7 +170,7 @@ if (!isset($_SESSION['user_id'])) {
               <hr>
               <div class="row">
                 <div class="col-sm-12">
-                    <a class="edit-button btn btn-info text-light" href="#"><i class="fa-solid fa-pen-to-square"></i> Edit</a>
+                  <a href="profileedit.php" class="edit-button btn btn-info text-light"><i class="fa-solid fa-pen-to-square"></i> Edit</a>
                 </div>
               </div>
               </div>

@@ -230,3 +230,52 @@
       box-shadow: 0 3px 5px rgba(0, 0, 0, 0.5);
       padding: 10px;
     }
+
+      .edit-button{
+        background-color: #3AAFA9;
+        border-radius: 15px;
+        box-shadow: 0 3px 5px rgba(0, 0, 0, 0.5);
+      }
+
+      .pop-up{
+        position: fixed;
+        display: block;
+        max-width: 380px;
+        width: 100%;
+        top: 45%;
+        left: 50%;
+        transform: translate(-50%,-50%) scale(1.1);
+        z-index: 101;
+        align-items: center;
+        background-color: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        transition: all 0.4s ease-out;
+      }
+
+      .main-section.show .pop-up{
+          opacity: 1;
+          pointer-events: auto;
+          transform: translate(-50%,-50%) scale(1);
+      }
+
+      .main-section::before,
+      .MechiLogo::before{
+        content: "";
+        position: absolute;
+        height: 100%;
+        width: 100%;
+        background-color: rgba(0,0,0,0.3);
+        z-index: 100;
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.5s ease-out;
+      }
+
+      .main-section.show::before,
+      .MechiLogo.show::before{
+        opacity: 1;
+        pointer-events: auto;
+      }

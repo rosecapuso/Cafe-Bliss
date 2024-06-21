@@ -72,7 +72,7 @@ if (!isset($_SESSION['user_id'])) {
                 </div>
                 <div class="More mb-3">
                   <a href="#">
-                    http://127.0.0.1:8080/intro.php More <i class="fa-solid fa-caret-down"></i>
+                     More <i class="fa-solid fa-caret-down"></i>
                   </a>
                 </div>
               </div>
