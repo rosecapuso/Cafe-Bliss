@@ -4,12 +4,14 @@ if (isset($_POST['create'])) {
     echo "empty post";
   } else {
     $content = trim(htmlspecialchars($_POST['new_post']));
-    $sql = $conn->prepare('INSERT INTO post(post_content, user_id) VALUES(?,?)');
+    $sql = $conn->prepare('INSERT INTO post(post_content, user_id, post_date) VALUES(?,?,NOW())');
     $sql->bind_param('ss', $content, $_SESSION['user_id']);
     if ($sql->execute()) {
-      echo "post created succesfully";
+      echo "post created successfully";
       header("Location: index.php");
       exit();
-    } else echo "post create failed";
+    } else {
+      echo "post creation failed";
+    }
   }
 }
