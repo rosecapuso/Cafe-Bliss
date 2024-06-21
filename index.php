@@ -151,13 +151,15 @@ if (!isset($_SESSION['user_id'])) {
             echo '<img src="https://picsum.photos/200?' . $row['post_id'] . '" class="rounded-circle" width="40" height="40">';
             echo '<span class="ms-2 font-monospace">' . $row['username'] . '</span>';
             echo '<span class="text-secondary ms-4" style="font-size:12px;">' . date("F j, Y, g:i a", strtotime($row['post_date'])) . '</span>';
-            echo '<button class="postmenumenu">';
-            echo '<i class="fa-solid fa-ellipsis"></i>';
-            echo '<ul class="postmenudrop">';
-            echo '<li onclick="editPost(' . $row['post_id'] . ', \'' . htmlspecialchars($row['post_content']) . '\')"><i class="fa-solid fa-pen-to-square"></i> &nbsp; <span>Edit</span></li>';
-            echo '<li onclick="deletePost(' . $row['post_id'] . ')"><i class="fa-solid fa-trash"></i><a href="#" target="_self"> &nbsp; Delete</a></li>';
-            echo '</ul>';
-            echo '</button>';
+            if ($_SESSION["user_id"] == $row['user_id']) {
+              echo '<button class="postmenumenu">';
+              echo '<i class="fa-solid fa-ellipsis"></i>';
+              echo '<ul class="postmenudrop">';
+              echo '<li onclick="editPost(' . $row['post_id'] . ', \'' . htmlspecialchars($row['post_content']) . '\')"><i class="fa-solid fa-pen-to-square"></i> &nbsp; <span>Edit</span></li>';
+              echo '<li onclick="deletePost(' . $row['post_id'] . ')"><i class="fa-solid fa-trash"></i><a href="#" target="_self"> &nbsp; Delete</a></li>';
+              echo '</ul>';
+              echo '</button>';
+            }
             echo '</div>';
             echo '<hr>';
             echo '<div class="pt-2 pb-4 px-2 userpost" id="postContent_' . $row['post_id'] . '">';
@@ -310,7 +312,7 @@ if (!isset($_SESSION['user_id'])) {
         },
         body: `new_content=${encodeURIComponent(editedContent)}`
       }).then((res) => {
-        // window.location.reload(); // Reload the page to reflect changes
+        window.location.reload(); // Reload the page to reflect changes
       }).catch(error => {
         console.error("Error saving edit:", error);
         alert("Failed to save edit");
