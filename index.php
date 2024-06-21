@@ -9,8 +9,6 @@ if (!isset($_SESSION['user_id'])) {
 }
 ?>
 
-sudo systemctl stop mysql
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -143,11 +141,7 @@ sudo systemctl stop mysql
         <!--User's post-->
 
         <?php
-<<<<<<< HEAD
-        $sql = "SELECT * FROM post INNER JOIN user ORDER BY post_id DESC";
-=======
         $sql = "SELECT * FROM post INNER JOIN user ON post.user_id=user.user_id ORDER BY post_date DESC";
->>>>>>> bf3af392d8fd2f50665006617b087961fdd417fd
         $result = $conn->query($sql);
 
         if ($result->num_rows > 0) {
