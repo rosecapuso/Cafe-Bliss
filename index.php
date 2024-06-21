@@ -74,7 +74,7 @@ sudo systemctl stop mysql
                 </div>
                 <div class="More mb-3">
                   <a href="#">
-                    More <i class="fa-solid fa-caret-down"></i>
+           http://127.0.0.1:8080/intro.php         More <i class="fa-solid fa-caret-down"></i>
                   </a>
                 </div>
               </div>
@@ -143,7 +143,7 @@ sudo systemctl stop mysql
         <!--User's post-->
 
         <?php
-        $sql = "SELECT * FROM post INNER JOIN user ORDER BY post_date DESC";
+        $sql = "SELECT * FROM post INNER JOIN user ON post.user_id=user.user_id ORDER BY post_date DESC";
         $result = $conn->query($sql);
 
         if ($result->num_rows > 0) {
