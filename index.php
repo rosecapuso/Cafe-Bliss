@@ -72,7 +72,7 @@ if (!isset($_SESSION['user_id'])) {
                 </div>
                 <div class="More mb-3">
                   <a href="#">
-           http://127.0.0.1:8080/intro.php         More <i class="fa-solid fa-caret-down"></i>
+                    http://127.0.0.1:8080/intro.php More <i class="fa-solid fa-caret-down"></i>
                   </a>
                 </div>
               </div>
@@ -141,11 +141,11 @@ if (!isset($_SESSION['user_id'])) {
         <!--User's post-->
 
         <?php
-    $sql = "SELECT * FROM post INNER JOIN user ON post.user_id=user.user_id ORDER BY post_id DESC";
-    $result = $conn->query($sql);
+        $sql = "SELECT * FROM post INNER JOIN user ON post.user_id=user.user_id ORDER BY post_id DESC";
+        $result = $conn->query($sql);
 
-    if ($result->num_rows > 0) {
-        while ($row = $result->fetch_assoc()) {
+        if ($result->num_rows > 0) {
+          while ($row = $result->fetch_assoc()) {
             echo '<div class="post m-3 rounded bg-light" data-post-id="' . $row['post_id'] . '">';
             echo '<div class="profile px-3 pt-3">';
             echo '<img src="https://picsum.photos/200?' . $row['post_id'] . '" class="rounded-circle" width="40" height="40">';
@@ -169,9 +169,9 @@ if (!isset($_SESSION['user_id'])) {
             echo '<button class="btn text-light"><i class="fa-regular fa-comment"></i></button>';
             echo '</div>';
             echo '</div>';
+          }
         }
-    }
-    ?>
+        ?>
 
 
 
@@ -280,9 +280,9 @@ if (!isset($_SESSION['user_id'])) {
 
 
     function editPost(postId, default_content) {
-        // Hide the current post content and show the edit form
-        let postElement = document.getElementById(`postContent_${postId}`);
-        postElement.innerHTML = `
+      // Hide the current post content and show the edit form
+      let postElement = document.getElementById(`postContent_${postId}`);
+      postElement.innerHTML = `
             <div class="edit-form m-2">
                 <textarea class="form-control" id="editedContent_${postId}">${default_content}</textarea>
                 <div class="button-group mt-2 text-end">
@@ -294,27 +294,27 @@ if (!isset($_SESSION['user_id'])) {
     }
 
     function cancelEdit(postId, default_content) {
-        // Cancel editing and revert back to the original post content
-        let postElement = document.getElementById(`postContent_${postId}`);
-        postElement.innerHTML = default_content;
+      // Cancel editing and revert back to the original post content
+      let postElement = document.getElementById(`postContent_${postId}`);
+      postElement.innerHTML = default_content;
     }
 
     function saveEdit(postId) {
-        // Save the edited content
-        let editedContent = document.getElementById(`editedContent_${postId}`).value;
+      // Save the edited content
+      let editedContent = document.getElementById(`editedContent_${postId}`).value;
 
-        fetch(`/php/update_post_api.php?post_id=${postId}`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded"
-            },
-            body: `new_content=${encodeURIComponent(editedContent)}`
-        }).then((res) => {
-            window.location.reload(); // Reload the page to reflect changes
-        }).catch(error => {
-            console.error("Error saving edit:", error);
-            alert("Failed to save edit");
-        });
+      fetch(`/php/post_update_api.php?post_id=${postId}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: `new_content=${encodeURIComponent(editedContent)}`
+      }).then((res) => {
+        // window.location.reload(); // Reload the page to reflect changes
+      }).catch(error => {
+        console.error("Error saving edit:", error);
+        alert("Failed to save edit");
+      });
     }
 
 
