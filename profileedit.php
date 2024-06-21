@@ -117,7 +117,9 @@ $user_id = $_SESSION['user_id'];
         $filename = $profile['full_path'];
         $target_dir = "images/profile/$username/";
 
-        mkdir($target_dir, 777, true);
+        if (!file_exists($target_dir)) {
+          mkdir($target_dir, 777, true);
+        }
         $to = $target_dir . $filename;
 
         if (!move_uploaded_file($from, $to)) {
