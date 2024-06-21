@@ -268,8 +268,8 @@ if (!isset($_SESSION['user_id'])) {
             <div class="edit-form m-2">
                 <textarea class="form-control" id="editedContent_${postId}">${default_content}</textarea>
                 <div class="button-group mt-2 text-end">
-                    <button type="button" class="btn btn-secondary btn-sm" onclick="cancelEdit(${postId}, '${default_content}')">Cancel</button>
-                    <button type="button" class="btn btn-primary btn-sm ms-2" onclick="saveEdit(${postId})">Save</button>
+                    <button type="button" class="cancel-button btn btn-info btn-sm text-light" onclick="cancelEdit(${postId}, '${default_content}')">Cancel</button>
+                    <button type="button" class="save-button btn btn-info btn-sm text-light" onclick="saveEdit(${postId})">Save</button>
                 </div>
             </div>
         `;

@@ -273,3 +273,17 @@ button{
     text-align: center;
     margin-top: 15px;
 }
+
+.save-button{
+    background-color: #2ec97e;
+}
+
+.cancel-button{
+  background-color: #787b7b;
+  border: 1px solid #787b7b;
+}
+
+.cancel-button:hover {
+  background-color: #5c5e5e; 
+  border: 1px solid #5c5e5e; 
+}
