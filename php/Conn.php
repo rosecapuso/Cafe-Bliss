@@ -21,8 +21,9 @@ $sql= "CREATE TABLE IF NOT EXISTS  user(
     username varchar(200) unique not null,
     password varchar(200) not null,
     email varchar(200) unique not null,
-    phone decimal(10,0),
+    phone VARCHAR(20),
     address text,
+    profile TEXT,
     reg_date date);";
 
 $conn->query($sql);

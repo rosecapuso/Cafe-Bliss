@@ -6,9 +6,9 @@ if (!isset($_SESSION['user_id'])) {
   header("Location: intro.php");
   exit;
 }
+
+$user_id = $_SESSION['user_id'];
 ?>
-
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -26,6 +26,7 @@ if (!isset($_SESSION['user_id'])) {
 </head>
 
 <body>
+  <?php echo $error; ?>
   <!-- MechiConnect Heading -->
   <nav class="MechiLogo ps-3 pe- pt-2 pb-2 navbar navbar-dark navbar-expand-lg fixed-top">
     <div class="container-fluid">
@@ -98,10 +99,87 @@ if (!isset($_SESSION['user_id'])) {
   <!--Main Section (Create Post and News Section) -->
   <section class="main-section">
 
+    <?php
+    $error = null;
+
+    // Update account
+    if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+      $email = isset($_POST["email"]) ? $_POST["email"] : false;
+      $username = isset($_POST["username"]) ? $_POST['username'] : false;
+      $password = isset($_POST["password"]) ? $_POST['password'] : false;
+      $confirm_password = isset($_POST["confirm_password"]) ? $_POST['confirm_password'] : false;
+      $phone = isset($_POST["phone"]) ? $_POST['phone'] : "";
+      $address = isset($_POST["address"]) ? $_POST['address'] : "";
+      $profile = isset($_FILES['profile']) ? $_FILES['profile'] : false;
+
+      if ($profile) {
+        $from = $profile['tmp_name'];
+        $filename = $profile['full_path'];
+        $target_dir = "images/profile/$username/";
+
+        mkdir($target_dir, 777, true);
+        $to = $target_dir . $filename;
+
+        if (!move_uploaded_file($from, $to)) {
+          $errro =  "failed to save image to $to";
+          $profile = false;
+        } else {
+          $profile = $to;
+        }
+      } else {
+        $profile = false;
+      }
+
+      if (!$profile) {
+        if (!($email && $username)) {
+          $error = "Field should not be empty.";
+        }
+
+        if ($password && $confirm_password) {
+          if ($password != $confirm_password) {
+            $error = "Both password don't match.";
+          }
+        }
+      }
+
+
+      // If no errors, continue
+      if (!$error) {
+        $sql = "SELECT * FROM user WHERE user_id='$user_id' LIMIT 1";
+
+        $result = $conn->query($sql);
+        $row = $result->fetch_assoc();
+
+        if (!$password) {
+          $password = htmlspecialchars($row['password']);
+        }
+
+        if (!$profile) {
+          $profile = $row['profile'];
+        }
+
+        $update_sql = "UPDATE user SET username='$username', email='$email', password='$password', phone='$phone', address='$address', profile='$profile' WHERE user_id='$user_id'";
+        $conn->query($update_sql);
+
+        $sql = "SELECT * FROM user WHERE user_id='$user_id' LIMIT 1";
+
+        $result = $conn->query($sql);
+        $row = $result->fetch_assoc();
+      }
+    } else {
+      $sql = "SELECT * FROM user WHERE user_id='$user_id' LIMIT 1";
+
+      $result = $conn->query($sql);
+      $row = $result->fetch_assoc();
+    }
+
+    ?>
     <!-- Profile Section -->
     <div class="col-4 p-5 profile-section">
       <div class="profilepn">
-        <img src="https://picsum.photos/200?' . $row['post_id'] . '" class="rounded-circle profile-pic" width="240" height="240">
+        <form method="POST">
+        </form>
+        <img onclick="document.getElementById('profile').click()" src="<?php echo $row['profile'] ?>" class="rounded-circle profile-pic" width="240" height="240">
         <div class="profile-name p-4"> <?php echo $_SESSION["username"]; ?> </div>
         <table class="profile-info">
           <tr>
@@ -119,70 +197,82 @@ if (!isset($_SESSION['user_id'])) {
       </div>
     </div>
 
-     <!--Profile Edit Section-->
+    <!--Profile Edit Section-->
     <div class="col-8 Userpage px-3">
-        <div class="card m-3">
-            <div class="card-body">
-              <div class="row">
-                <div class="col-sm-3">
-                  <h6 class="mb-0">Username</h6>
-                </div>
-                <div class="col-sm-9 text-secondary">
-                  <input type="text" class="form-control" value="Catmemer">
-                </div>
-              </div>
-              <hr>
-              <div class="row">
-                <div class="col-sm-3">
-                  <h6 class="mb-0">Email</h6>
-                </div>
-                <div class="col-sm-9 text-secondary">
-                  <input type="text" class="form-control" value="Catmemer@gmail.com">
-                </div>
-              </div>
-              <hr>
-              <div class="row">
-                <div class="col-sm-3">
-                  <h6 class="mb-0">Phone</h6>
-                </div>
-                <div class="col-sm-9 text-secondary">
-                  <input type="text" class="form-control" value="+977 9812345678">
-                </div>
-              </div>
-              <hr>
-              <div class="row">
-                <div class="col-sm-3">
-                  <h6 class="mb-0">Address</h6>
-                </div>
-                <div class="col-sm-9 text-secondary">
-                  <input type="text" class="form-control" value="Bhadrapur, Jhapa, Nepal">
-                </div>
-              </div>
-              <hr>
-              <div class="row">
-                <div class="col-sm-3">
-                  <h6 class="mb-0">Password</h6>
-                </div>
-                <div class="col-sm-9 text-secondary">
-                  <input type="password" class="form-control" value="Catmemer"> (New password)
-                </div>
-                <div class="col-sm-3">
-                  <!-- blank -->
-                </div>
-                <div class="col-sm-9 text-secondary mt-1">
-                  <input type="password" class="form-control" value="Catmemer"> (Confirm password)
-                </div>
-              </div>
-              <hr>
-              <div class="row">
-                <div class="col-sm-12">
-                    <a class="edit-button btn btn-info text-light" href="profileinfo.php" id="save-changes"><i class="fa-regular fa-bookmark"></i> &nbsp;Save Changes</a>
-                    <a class="edit-button btn btn-info text-light" href="profileinfo.php" id="cancel-changes"><i class="fa-solid fa-xmark"></i> &nbsp; Cancel</a>
-                </div>
-              </div>
-              </div>
+
+
+
+      <?php
+      if ($error != null) {
+        echo $error;
+      }
+
+
+      ?>
+      <form class="card m-3" method="POST" enctype="multipart/form-data">
+        <input class="d-none" type="file" accept="image/*" id="profile" name="profile" onchange="this.form.submit()">
+
+        <div class="card-body">
+          <div class="row">
+            <div class="col-sm-3">
+              <h6 class="mb-0">Username</h6>
+            </div>
+            <div class="col-sm-9 text-secondary">
+              <input type="text" name="username" class="form-control" value="<?php echo isset($_POST['username']) ? $_POST['username'] : $row['username'] ?> ">
             </div>
           </div>
+          <hr>
+          <div class="row">
+            <div class="col-sm-3">
+              <h6 class="mb-0">Email</h6>
+            </div>
+            <div class="col-sm-9 text-secondary">
+              <input type="text" name="email" class="form-control" value="<?php echo isset($_POST['email']) ? $_POST['email'] : $row['email'] ?>">
+            </div>
+          </div>
+          <hr>
+          <div class="row">
+            <div class="col-sm-3">
+              <h6 class="mb-0">Phone</h6>
+            </div>
+            <div class="col-sm-9 text-secondary">
+              <input type="text" name="phone" class="form-control" value="<?php echo isset($_POST['phone']) ? $_POST['phone'] : $row['phone'] ?>">
+            </div>
+          </div>
+          <hr>
+          <div class="row">
+            <div class="col-sm-3">
+              <h6 class="mb-0">Address</h6>
+            </div>
+            <div class="col-sm-9 text-secondary">
+              <input type="text" name="address" class="form-control" value="<?php echo isset($_POST['address']) ? $_POST['address'] :  $row['address'] ?>">
+            </div>
+          </div>
+          <hr>
+          <div class="row">
+            <div class="col-sm-3">
+              <h6 class="mb-0">Password</h6>
+            </div>
+            <div class="col-sm-9 text-secondary">
+              <input type="password" name="password" class="form-control" placeholder="******"> (New password)
+            </div>
+            <div class="col-sm-3">
+              <!-- blank -->
+            </div>
+            <div class="col-sm-9 text-secondary mt-1">
+              <input type="password" name="confirm_password" class="form-control" placeholder="******"> (Confirm password)
+            </div>
+          </div>
+          <hr>
+          <div class="row">
+            <div class="col-sm-12">
+              <button type="submit" class="edit-button btn btn-info text-light" href="profileinfo.php" id="save-changes"><i class="fa-regular fa-bookmark"></i> &nbsp;Save Changes</button>
+              <a class="edit-button btn btn-info text-light" href="profileinfo.php" id="cancel-changes"><i class="fa-solid fa-xmark"></i> &nbsp; Cancel</a>
+            </div>
+          </div>
+        </div>
+    </div>
+    </div>
     </div>
 
   </section>
@@ -190,23 +280,23 @@ if (!isset($_SESSION['user_id'])) {
 
   <!-- cev <br> brnfr <br> rfrk <br> brjfr <br>rkbfe <br> rbfjr <br> rbf <br> rbfr <br> rjfkr <br> rfkr rhfr <br> rhifr <br> brfjr <br> rbjkfhr <br> uefigsf <br> fbesf <br> rbf <br> -->
   <script>
-    const saveChanges= document.querySelector("#save-changes"),
-        cancelChanges = document.querySelector("#cancel-changes")
-        header= document.querySelector(".MechiLogo"),
-        main= document.querySelector(".main-section"),
-        popUp= document.querySelector(".pop-up");
+    const saveChanges = document.querySelector("#save-changes"),
+      cancelChanges = document.querySelector("#cancel-changes")
+    header = document.querySelector(".MechiLogo"),
+      main = document.querySelector(".main-section"),
+      popUp = document.querySelector(".pop-up");
 
-        saveChanges.addEventListener("click", (e)=> {
-            header.classList.add("show");
-            main.classList.add("show");
-            e.preventDefault;
-        });
+    saveChanges.addEventListener("click", (e) => {
+      header.classList.add("show");
+      main.classList.add("show");
+      e.preventDefault;
+    });
 
-        cancelChanges.addEventListener("click", ()=> {
-          header.classList.remove("show");
-          main.classList.remove("show");
-          e.preventDefault;
-        })
+    cancelChanges.addEventListener("click", () => {
+      header.classList.remove("show");
+      main.classList.remove("show");
+      e.preventDefault;
+    })
   </script>
 
 
