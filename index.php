@@ -141,38 +141,37 @@ if (!isset($_SESSION['user_id'])) {
         <!--User's post-->
 
         <?php
-        $sql = "SELECT * FROM post INNER JOIN user ON post.user_id=user.user_id ORDER BY post_id DESC";
-        $result = $conn->query($sql);
+    $sql = "SELECT * FROM post INNER JOIN user ON post.user_id=user.user_id ORDER BY post_id DESC";
+    $result = $conn->query($sql);
 
-        if ($result->num_rows > 0) {
-          while ($row = $result->fetch_assoc()) {
-            echo '<div class="post m-3 rounded bg-light">';
+    if ($result->num_rows > 0) {
+        while ($row = $result->fetch_assoc()) {
+            echo '<div class="post m-3 rounded bg-light" data-post-id="' . $row['post_id'] . '">';
             echo '<div class="profile px-3 pt-3">';
             echo '<img src="https://picsum.photos/200?' . $row['post_id'] . '" class="rounded-circle" width="40" height="40">';
             echo '<span class="ms-2 font-monospace">' . $row['username'] . '</span>';
-            echo '<span class="text-secondary ms-4" style="font-size:12px;">' . date("F j, Y, g:i a", strtotime($row['post_date'])) . '</span>'; // Display date here
+            echo '<span class="text-secondary ms-4" style="font-size:12px;">' . date("F j, Y, g:i a", strtotime($row['post_date'])) . '</span>';
             echo '<button class="postmenumenu">';
             echo '<i class="fa-solid fa-ellipsis"></i>';
             echo '<ul class="postmenudrop">';
-            echo '<li onclick="editPost(' . $row['post_id'] . ', \'' . $row['post_content'] . '\')"><i class="fa-solid fa-pen-to-square"></i> &nbsp; <span>Edit</li>';
-            echo '<li onclick="deletePost(' . $row['post_id'].')"><i class="fa-solid fa-trash"></i><a href="#" target="_self"> &nbsp; Delete</a></li>';
+            echo '<li onclick="editPost(' . $row['post_id'] . ', \'' . htmlspecialchars($row['post_content']) . '\')"><i class="fa-solid fa-pen-to-square"></i> &nbsp; <span>Edit</span></li>';
+            echo '<li onclick="deletePost(' . $row['post_id'] . ')"><i class="fa-solid fa-trash"></i><a href="#" target="_self"> &nbsp; Delete</a></li>';
             echo '</ul>';
             echo '</button>';
             echo '</div>';
             echo '<hr>';
-            echo '<div class="pt-2 pb-4 px-2 userpost">'; 
-            echo $row['post_content'];
+            echo '<div class="pt-2 pb-4 px-2 userpost" id="postContent_' . $row['post_id'] . '">';
+            echo htmlspecialchars($row['post_content']); // Output post content
             echo '</div>';
             echo '<div class="postmenu rounded p-2">';
             echo '<button onclick="upvote(' . $row["post_id"] . ')" class="btn px-3 text-light border border-white rounded-pill"> <span id="up' . $row["post_id"] . '">' . $row["post_up_votes"] . '</span> <i class="ms-2 fa-lg fa-regular fa-circle-up"></i></button>';
-            echo '<button  onclick="downvote(' . $row["post_id"] . ')" class="ms-2 btn px-3 text-light border border-white rounded-pill"><span id=
-              "down' . $row["post_id"] . '">' . $row["post_down_votes"] . '</span><i class="ms-2 fa-regular fa-circle-down"></i></button>';
+            echo '<button  onclick="downvote(' . $row["post_id"] . ')" class="ms-2 btn px-3 text-light border border-white rounded-pill"><span id="down' . $row["post_id"] . '">' . $row["post_down_votes"] . '</span><i class="ms-2 fa-regular fa-circle-down"></i></button>';
             echo '<button class="btn text-light"><i class="fa-regular fa-comment"></i></button>';
             echo '</div>';
             echo '</div>';
-          }
         }
-        ?>
+    }
+    ?>
 
 
 
@@ -280,24 +279,45 @@ if (!isset($_SESSION['user_id'])) {
     }
 
 
-    function editPost(postId, default_value) {
-      let value = prompt("Edit post", default_value);
-
-      if (value) {
-        let formData = new FormData();
-        formData.append("new_content", value);
-
-        fetch(`/php/post_update_api.php?post_id=${postId}`, {
-            method: "POST",
-            body: formData
-          }).then((res) => {
-            window.location.reload()
-          })
-          .catch(error => {
-            alert("Edit failed");
-          });
-      }
+    function editPost(postId, default_content) {
+        // Hide the current post content and show the edit form
+        let postElement = document.getElementById(`postContent_${postId}`);
+        postElement.innerHTML = `
+            <div class="edit-form m-2">
+                <textarea class="form-control" id="editedContent_${postId}">${default_content}</textarea>
+                <div class="button-group mt-2 text-end">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="cancelEdit(${postId}, '${default_content}')">Cancel</button>
+                    <button type="button" class="btn btn-primary btn-sm ms-2" onclick="saveEdit(${postId})">Save</button>
+                </div>
+            </div>
+        `;
     }
+
+    function cancelEdit(postId, default_content) {
+        // Cancel editing and revert back to the original post content
+        let postElement = document.getElementById(`postContent_${postId}`);
+        postElement.innerHTML = default_content;
+    }
+
+    function saveEdit(postId) {
+        // Save the edited content
+        let editedContent = document.getElementById(`editedContent_${postId}`).value;
+
+        fetch(`/php/update_post_api.php?post_id=${postId}`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: `new_content=${encodeURIComponent(editedContent)}`
+        }).then((res) => {
+            window.location.reload(); // Reload the page to reflect changes
+        }).catch(error => {
+            console.error("Error saving edit:", error);
+            alert("Failed to save edit");
+        });
+    }
+
+
 
     // cancelButton.addEventListener('click', function () {
     // togglePostForm();
