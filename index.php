@@ -143,7 +143,7 @@ sudo systemctl stop mysql
         <!--User's post-->
 
         <?php
-        $sql = "SELECT * FROM post INNER JOIN user ORDER BY post_date DESC";
+        $sql = "SELECT * FROM post INNER JOIN user ORDER BY post_id DESC";
         $result = $conn->query($sql);
 
         if ($result->num_rows > 0) {
@@ -157,12 +157,12 @@ sudo systemctl stop mysql
             echo '<i class="fa-solid fa-ellipsis"></i>';
             echo '<ul class="postmenudrop">';
             echo '<li onclick="editPost(' . $row['post_id'] . ', \'' . $row['post_content'] . '\')"><i class="fa-solid fa-pen-to-square"></i> &nbsp; <span>Edit</li>';
-            echo '<li><i class="fa-solid fa-trash"></i><a href="#" target="_self"> &nbsp; Delete</a></li>';
+            echo '<li onclick="deletePost(' . $row['post_id'].')"><i class="fa-solid fa-trash"></i><a href="#" target="_self"> &nbsp; Delete</a></li>';
             echo '</ul>';
             echo '</button>';
             echo '</div>';
             echo '<hr>';
-            echo '<div class="pt-2 pb-4 px-2 userpost">';
+            echo '<div class="pt-2 pb-4 px-2 userpost">'; 
             echo $row['post_content'];
             echo '</div>';
             echo '<div class="postmenu rounded p-2">';
@@ -269,6 +269,17 @@ sudo systemctl stop mysql
         alert("Failed to upvote");
       });
     }
+
+    function deletePost(postId) {
+      fetch(`/php/deletepost.php?post_id=${postId}`, {
+        method: "POST"
+      }).then((res) => {
+        window.location.reload();
+      }).catch(error => {
+        alert("Failed to Delete");
+      });
+    }
+
 
     function editPost(postId, default_value) {
       let value = prompt("Edit post", default_value);
