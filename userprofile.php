@@ -1,10 +1,10 @@
 <?php
 session_start();
-include ('php/Conn.php');
-include ('php/create-post.php');
+include('php/Conn.php');
+include('php/create-post.php');
 
 if (!isset($_SESSION['user_id'])) {
-  header("Location:userprofile.php");
+  header("Location: intro.php");
   exit;
 }
 ?>
@@ -19,16 +19,10 @@ if (!isset($_SESSION['user_id'])) {
   <title>Document</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Candal&family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
-    rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-    crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Candal&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="/styles/profile.css">
 </head>
 
@@ -41,9 +35,7 @@ if (!isset($_SESSION['user_id'])) {
       <a class="pe-4 me-3 navbar-brand logo" href="index.php">Mechi<span>Connect</span></a>
 
       <!--Menubar-->
-      <button class="menubar navbar-toggler" type="button" data-bs-toggle="collapse"
-        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
-        aria-label="Toggle navigation">
+      <button class="menubar navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
 
@@ -53,8 +45,7 @@ if (!isset($_SESSION['user_id'])) {
         <!--Searchbox-->
         <div class="pt-2 pb-2">
           <div class="d-flex input-group bg-light searchbox">
-            <input type="text" class="expand searchbox form-control" id="searchbox" placeholder="Search.."
-              aria-label="Recipient's username" aria-describedby="basic-addon2">
+            <input type="text" class="expand searchbox form-control" id="searchbox" placeholder="Search.." aria-label="Recipient's username" aria-describedby="basic-addon2">
             <div class="input-group-append">
               <button class="ms-2 btn btn-light rounded-circle" type="button">
                 <i class="fa-solid fa-magnifying-glass"></i>
@@ -94,7 +85,7 @@ if (!isset($_SESSION['user_id'])) {
               <i class="fa-regular fa-user"></i>
               <ul class="ps-2 pt-2 pb-2 profile-drop bg-light text-dark">
                 <li><a href="userprofile.php"><i class="fa-regular fa-user"></i> &nbsp; My Profile</a></li>
-                <li><a href="/logout.php"><i class="fa-solid fa-right-from-bracket"></i>&nbsp; Logoutggg</a></li>
+                <li onclick="window.location = '/logout.php'"><i class="fa-solid fa-right-from-bracket"></i> <span href="/logout.php">&nbsp; Logout</span></li>
               </ul>
             </button>
       </div>
@@ -112,7 +103,7 @@ if (!isset($_SESSION['user_id'])) {
     <div class="col-4 p-5 profile-section">
       <div class="profilepn">
         <img src="https://picsum.photos/200?' . $row['post_id'] . '" class="rounded-circle profile-pic" width="240" height="240">
-        <div class="profile-name p-4" > <?php echo $_SESSION["username"]; ?> </div>
+        <div class="profile-name p-4"> <?php echo $_SESSION["username"]; ?> </div>
         <table class="profile-info">
           <tr>
             <td>1</td>
@@ -125,8 +116,7 @@ if (!isset($_SESSION['user_id'])) {
             <td>Following</td>
           </tr>
         </table>
-        <a href="profileinfo.php" class="edit-profile-btn btn btn-info text-light m-4"><i
-            class="fa-solid fa-address-card"></i> Profile Info</a>
+        <a href="profileinfo.php" class="edit-profile-btn btn btn-info text-light m-4"><i class="fa-solid fa-address-card"></i> Profile Info</a>
       </div>
     </div>
 
@@ -143,8 +133,7 @@ if (!isset($_SESSION['user_id'])) {
 
       <!-- PostBox Section -->
       <form class="postbox m-3 p-3 ms-3 mt-3 hidden" method="post" action="#" id="postForm">
-        <textarea placeholder="Write your new post..." class="form-control" name="new_post" id="new_post" cols="30"
-          rows="5"></textarea>
+        <textarea placeholder="Write your new post..." class="form-control" name="new_post" id="new_post" cols="30" rows="5"></textarea>
         <div class="button-group mt-2 text-end">
           <span class="btn text-light" id="postButton">
             <i class="far fa-pen-to-square"></i>
@@ -174,11 +163,11 @@ if (!isset($_SESSION['user_id'])) {
         <!--User's post-->
         <?php
         $user_id = $_SESSION['user_id'];
-        $sql= "SELECT * FROM post 
+        $sql = "SELECT * FROM post 
         INNER JOIN user ON post.user_iD = user.user_id 
         WHERE user.user_id = '$user_id' 
         ORDER BY post_id DESC";
-        
+
         $result = $conn->query($sql);
 
         if ($result->num_rows > 0) {
@@ -233,7 +222,7 @@ if (!isset($_SESSION['user_id'])) {
       createButton.classList.toggle('hidden');
     }
 
-    createButton.addEventListener('click', function (event) {
+    createButton.addEventListener('click', function(event) {
       event.preventDefault(); // Prevent the default form submission behavior
       togglePostForm();
     });
