@@ -179,10 +179,9 @@ if (!isset($_SESSION['user_id'])) {
 
 
         <!-- Other user posts -->
-        <div class="post m-3 rounded bg-light">
+        <!-- <div class="post m-3 rounded bg-light">
           <div class="profile px-3 pt-3">
             <img src="images/user.png" class="rounded-circle" width="40" height="40">
-            <!-- <img src="https://picsum.photos/200" class="rounded-circle" width="40" height="40"> -->
             <span class="ms-2">
               Catdon
             </span>
@@ -205,7 +204,7 @@ if (!isset($_SESSION['user_id'])) {
             <button class="btn text-light"><i class="fa-regular fa-circle-up"></i></button>
             <button class="btn text-light"><i class="fa-regular fa-circle-down"></i></button>
             <button class="btn text-light"><i class="fa-regular fa-comment"></i></button>
-          </div>
+          </div> -->
         </div>
       </div>
     </div>

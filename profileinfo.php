@@ -49,7 +49,7 @@
 
             <!--home-->
               <li class="nav-item me-3">
-                <a class="nav-link active" aria-current="page" href="#">Home</a>
+                <a class="nav-link active" aria-current="page" href="index.php">Home</a>
               </li>
 
               <!--Notification-->
@@ -74,8 +74,8 @@
                 <button class="profile-button nav-link" >
                     <i class="fa-regular fa-user"></i>
                     <ul class="ps-2 pt-2 pb-2 profile-drop bg-light text-dark">
-                        <li><a href="#"><i class="fa-regular fa-user"></i> &nbsp; My Profile</a></li>
-                        <li><a href="#"><i class="fa-solid fa-right-from-bracket"></i> &nbsp; logout</a></li>
+                        <li><a href="userprofile.php"><i class="fa-regular fa-user"></i> &nbsp; My Profile</a></li>
+                        <li><a href="intro.php"><i class="fa-solid fa-right-from-bracket"></i> &nbsp; logout</a></li>
                     </ul>
                 </button></div>
               </li>
