@@ -150,7 +150,7 @@ if (!isset($_SESSION['user_id'])) {
             echo '<div class="profile px-3 pt-3">';
             echo '<img src="https://picsum.photos/200?' . $row['post_id'] . '" class="rounded-circle" width="40" height="40">';
             echo '<span class="ms-2 font-monospace">' . $row['username'] . '</span>';
-            echo '<span class="text-secondary ms-4" style="font-size:12px;">' . $row['post_date'] . '</span>';
+            echo '<span class="text-secondary ms-4" style="font-size:12px;">' . date("F j, Y, g:i a", strtotime($row['post_date'])) . '</span>'; // Display date here
             echo '<button class="postmenumenu">';
             echo '<i class="fa-solid fa-ellipsis"></i>';
             echo '<ul class="postmenudrop">';
@@ -173,6 +173,7 @@ if (!isset($_SESSION['user_id'])) {
           }
         }
         ?>
+
 
 
 
