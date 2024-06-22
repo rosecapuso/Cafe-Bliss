@@ -240,6 +240,8 @@ $profile = $result->fetch_assoc()['profile'];
             echo '</div>';
             echo '</div>';
           }
+        } else{
+          echo '<div class="m-3 alert alert-info">No posts available.</div>';
         }
         ?>
 
@@ -339,7 +341,6 @@ $profile = $result->fetch_assoc()['profile'];
 
     document.addEventListener('DOMContentLoaded', function () {
       const commentButtons = document.querySelectorAll('.comment-button');
-
       commentButtons.forEach(button => {
         button.addEventListener('click', function (event) {
           event.preventDefault();

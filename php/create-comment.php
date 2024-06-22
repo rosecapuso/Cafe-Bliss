@@ -13,6 +13,11 @@ if (isset($_GET['redirect_url'])) {
   $redirect_url = $_GET['redirect_url'];
 }
 
+$redirect_url = 'userprofile.php';
+if (isset($_GET['redirect_url'])) {
+  $redirect_url = $_GET['redirect_url'];
+}
+
 if (isset($_POST['createcomment'])) {
   if (empty($_POST['new_comment'])) {
     echo "empty comment";
