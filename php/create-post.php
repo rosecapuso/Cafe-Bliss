@@ -8,7 +8,7 @@ if (isset($_POST['create'])) {
   if (empty($_POST['new_post'])) {
     echo "empty post";
   } else {
-    $content = trim(htmlspecialchars($_POST['new_post']));
+    $content = $_POST['new_post'];
     $isanonymous = isset($_POST['isanonymous']) ? 1 : 0;
     $sql = $conn->prepare('INSERT INTO post(post_content, user_id, isanonymous, post_date) VALUES (?, ?, ?, NOW())');
     
