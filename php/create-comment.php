@@ -1,5 +1,12 @@
 <?php
-include 'conn.php';
+include 'Conn.php';
+session_start();
+
+$conn = new mysqli("localhost", "root", "", "mechiconnect");
+if ($conn->connect_error) {
+   die("Could not connnect database" . $conn->connect_error);
+}
+
 
 $redirect_url = 'index.php';
 if (isset($_GET['redirect_url'])) {

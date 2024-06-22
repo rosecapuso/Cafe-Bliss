@@ -1,8 +1,7 @@
 <?php
-session_start();
 include ('php/Conn.php');
-include ('php/create-post.php');
 include ('php/create-comment.php');
+include ('php/create-post.php');
 
 if (!isset($_SESSION['user_id'])) {
   header("Location:intro.php");
@@ -380,7 +379,7 @@ $profile = $result->fetch_assoc()['profile'];
         method: "POST"
       }).then(res => res.text()).then((res) => {
         console.log(res);
-        // window.location.reload();
+        window.location.reload();
       }).catch(error => {
         alert("Failed to Delete");
       });
