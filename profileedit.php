@@ -324,7 +324,7 @@ $user_id = $_SESSION['user_id'];
               </div>
             </div>
             <hr>
-            <div class="row">
+            <div class="row"> 
               <div class="col-sm-12">
                 <button type="submit" class="edit-button btn btn-info text-light" href="profileinfo.php"
                   id="save-changes"><i class="fa-regular fa-bookmark"></i> &nbsp;Save Changes</button>

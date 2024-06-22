@@ -34,6 +34,7 @@ if (isset($_POST['signup'])) {
   $email = $_POST['email'];
   $password = $_POST['password'];
   $password1 = $_POST['password1'];
+  
   // $phone = $_POST['phone']; // Ensure this field exists in your form
 
   $checkUser = $conn->prepare('SELECT username FROM user WHERE username = ?');

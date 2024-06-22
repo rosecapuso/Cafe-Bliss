@@ -2,11 +2,18 @@
 session_start();
 include ('php/Conn.php');
 include ('php/create-post.php');
+include ('php/create-comment.php');
 
 if (!isset($_SESSION['user_id'])) {
   header("Location:intro.php");
   exit;
 }
+
+$user_id = $_SESSION['user_id'];
+$sql= "SELECT * FROM user where user_id='$user_id' LIMIT 1";
+$result = $conn->query($sql);
+
+$profile = $result->fetch_assoc()['profile'];
 ?>
 
 <!DOCTYPE html>
@@ -160,7 +167,8 @@ if (!isset($_SESSION['user_id'])) {
 
         if ($result->num_rows > 0) {
           while ($row = $result->fetch_assoc()) {
-            echo '<div class="post m-3 rounded bg-light" data-post-id="' . $row['post_id'] . '">';
+            $postId = $row['post_id'];
+            echo '<div class="post m-3 rounded bg-light" data-post-id="' . $postId . '">';
             echo '<div class="profile px-3 pt-3">';
 
             // Determine profile picture based on isanonymous flag
@@ -178,20 +186,58 @@ if (!isset($_SESSION['user_id'])) {
               echo '<button class="postmenumenu">';
               echo '<i class="fa-solid fa-ellipsis"></i>';
               echo '<ul class="postmenudrop">';
-              echo '<li onclick="editPost(' . $row['post_id'] . ', \'' . htmlspecialchars($row['post_content']) . '\')"><i class="fa-solid fa-pen-to-square"></i> &nbsp; <span>Edit</span></li>';
-              echo '<li onclick="deletePost(' . $row['post_id'] . ')"><i class="fa-solid fa-trash"></i><a href="#" target="_self"> &nbsp; Delete</a></li>';
+              echo '<li onclick="editPost(' . $postId . ', \'' . htmlspecialchars($row['post_content']) . '\')"><i class="fa-solid fa-pen-to-square"></i> &nbsp; <span>Edit</span></li>';
+              echo '<li onclick="deletePost(' . $postId . ')"><i class="fa-solid fa-trash"></i><a href="#" target="_self"> &nbsp; Delete</a></li>';
               echo '</ul>';
               echo '</button>';
             }
             echo '</div>';
             echo '<hr>';
-            echo '<div class="pt-2 pb-4 px-2 userpost" id="postContent_' . $row['post_id'] . '">';
+            echo '<div class="pt-2 pb-4 px-2 userpost" id="postContent_' . $postId . '">';
             echo htmlspecialchars($row['post_content']); // Output post content
             echo '</div>';
             echo '<div class="postmenu rounded p-2">';
-            echo '<button onclick="upvote(' . $row["post_id"] . ')" class="btn px-3 text-light border border-white rounded-pill"> <span id="up' . $row["post_id"] . '">' . $row["post_up_votes"] . '</span> <i class="ms-2 fa-lg fa-regular fa-circle-up"></i></button>';
-            echo '<button  onclick="downvote(' . $row["post_id"] . ')" class="ms-2 btn px-3 text-light border border-white rounded-pill"><span id="down' . $row["post_id"] . '">' . $row["post_down_votes"] . '</span><i class="ms-2 fa-regular fa-circle-down"></i></button>';
-            echo '<button class="btn text-light"><i class="fa-regular fa-comment"></i></button>';
+            echo '<button onclick="upvote(' . $postId . ')" class="btn px-3 text-light border border-white rounded-pill"> <span id="up' . $postId . '">' . $row["post_up_votes"] . '</span> <i class="ms-2 fa-lg fa-regular fa-circle-up"></i></button>';
+            echo '<button onclick="downvote(' . $postId . ')" class="ms-2 btn px-3 text-light border border-white rounded-pill"><span id="down' . $postId . '">' . $row["post_down_votes"] . '</span><i class="ms-2 fa-regular fa-circle-down"></i></button>';
+            echo '<button id="commentbutton-' . $postId . '" class="btn ms-2 text-light comment-button" data-post-id="' . $postId . '"><i class="fa-regular fa-comment"></i></button>';
+            echo '</div>';
+            echo '<div id="comments-' . $postId . '" class="comments rounded p-2 hidden">';
+            // Fetch and display comments for the post
+            $commentSql = "SELECT comment.comment_content, user.username, user.profile 
+               FROM comment 
+               INNER JOIN user ON comment.user_id = user.user_id 
+               WHERE comment.post_id = $postId 
+               ORDER BY comment.comment_id DESC";
+            $commentResult = $conn->query($commentSql);
+
+            if ($commentResult->num_rows > 0) {
+              while ($commentRow = $commentResult->fetch_assoc()) {
+                $profileImage = $commentRow['profile'] ? $commentRow['profile'] : 'images/user.png';
+                echo '<div class="usercomment ms-2 my-1">';
+                echo '<img src="' . htmlspecialchars($profileImage) . '" class="rounded-circle" width="40" height="40">';
+                echo '<span class="ms-2 font-monospace"><strong>' . htmlspecialchars($commentRow['username']) . ':</strong> ';
+                echo htmlspecialchars($commentRow['comment_content']);
+                echo '</span>';
+                echo '</div>';
+                echo '<hr>';
+              }
+            } else {
+              echo '<div class="usercomment ms-2 my-1">';
+              echo 'No comments yet.';
+              echo '</div>';
+              echo '<hr>';
+            }
+            echo '<div class="usercomment ms-2 my-1 d-flex align-items-center">';
+            echo '<img src="'.$profile.'" class="rounded-circle" width="40" height="40">';
+            echo '<input type="hidden" name="post_id" value="'.$row['post_id'].'">';
+            echo '<form method="POST" action="/php/create-comment.php?redirect_url=/index.php" class="d-flex align-items-center ms-2" style="flex-grow: 1;">';
+            echo '<input type="hidden" name="post_id" value="'.$row['post_id'].'">';
+            echo '<input type="text" class="form-control me-2" name="new_comment" style="flex-grow: 1;" placeholder="Write comment..." />';
+            echo '<div class="button-group mt-1 text-end">';
+            echo '<button type="submit" class="btn btn-info btn-sm text-light" name="createcomment">Comment</button>';
+            echo '</div>';
+            echo '</form>';
+            echo '</div>';
             echo '</div>';
             echo '</div>';
           }
@@ -199,8 +245,9 @@ if (!isset($_SESSION['user_id'])) {
         ?>
 
 
+
         <!-- Other user posts -->
-        <div class="post m-3 rounded bg-light">
+        <!-- <div class="post m-3 rounded bg-light">
           <div class="profile px-3 pt-3">
             <img src="images/user.png" class="rounded-circle" width="40" height="40">
             <span class="ms-2">
@@ -224,14 +271,14 @@ if (!isset($_SESSION['user_id'])) {
           <div class="postmenu rounded p-2">
             <button class="btn text-light"><i class="fa-regular fa-circle-up"></i></button>
             <button class="btn text-light"><i class="fa-regular fa-circle-down"></i></button>
-            <button id="commentbutton" class="btn text-light"><i class="fa-regular fa-comment"></i></button>
-          </div>
+            <button id="commentbutton" class="btn text-light">Comment</button>
+          </div> -->
 
-          <!-- Comment Section -->
-          <div class="comments rounded p-2 ">
+        <!-- Comment Section -->
+        <!-- <div class="comments rounded p-2 hidden"> -->
 
-            <!-- Comment by user -->
-            <div class="usercomment ms-2 my-1">
+        <!-- Comment by user -->
+        <!-- <div class="usercomment ms-2 my-1">
               <img src="images/user.png" class="rounded-circle" width="40" height="40">
               <span class="ms-2 font-monospace">
                 Catperson
@@ -249,7 +296,7 @@ if (!isset($_SESSION['user_id'])) {
               </div>
             </div>
           </div>
-        </div>
+        </div> -->
 
       </div>
     </div>
@@ -291,6 +338,20 @@ if (!isset($_SESSION['user_id'])) {
       togglePostForm();
     });
 
+    document.addEventListener('DOMContentLoaded', function () {
+      const commentButtons = document.querySelectorAll('.comment-button');
+
+      commentButtons.forEach(button => {
+        button.addEventListener('click', function (event) {
+          event.preventDefault();
+          const postId = this.getAttribute('data-post-id');
+          const commentsSection = document.getElementById('comments-' + postId);
+          commentsSection.classList.toggle('hidden');
+        });
+      });
+    });
+
+
     function upvote(postId) {
       fetch(`/php/upvote_api.php?post_id=${postId}`, {
         method: "POST"
@@ -317,8 +378,9 @@ if (!isset($_SESSION['user_id'])) {
     function deletePost(postId) {
       fetch(`/php/deletepost.php?post_id=${postId}`, {
         method: "POST"
-      }).then((res) => {
-        window.location.reload();
+      }).then(res => res.text()).then((res) => {
+        console.log(res);
+        // window.location.reload();
       }).catch(error => {
         alert("Failed to Delete");
       });

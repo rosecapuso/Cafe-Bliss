@@ -49,11 +49,11 @@ $sql = "CREATE TABLE IF NOT EXISTS  comment(
    comment_id int primary key auto_increment,
    comment_content text,
    comment_vote decimal(10,0),
-   comment date,
+   comment TIMESTAMP,
    post_id int,
    user_id int,
-   foreign key(user_id) references user(user_id),
-   foreign key(post_id) references post(post_id)
+   foreign key(user_id) references user(user_id) ON DELETE CASCADE,
+   foreign key(post_id) references post(post_id) ON DELETE CASCADE
    );";
 
 $conn->query($sql);
