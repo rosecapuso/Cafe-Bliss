@@ -7,6 +7,11 @@ if (!isset($_SESSION['user_id'])) {
   header("Location: intro.php");
   exit;
 }
+
+$user_id = $_SESSION['user_id'];
+$sql = "select * from user where user_id='$user_id'";
+$result = $conn->query($sql);
+$row = $result->fetch_assoc();
 ?>
 
 
@@ -102,7 +107,7 @@ if (!isset($_SESSION['user_id'])) {
     <!-- Profile Section -->
     <div class="col-4 p-5 profile-section">
       <div class="profilepn">
-        <img src="https://picsum.photos/200?' . $row['post_id'] . '" class="rounded-circle profile-pic" width="240" height="240">
+        <img src="<?php echo $row['profile'] ?>" class="rounded-circle profile-pic" width="240" height="240">
         <div class="profile-name p-4"> <?php echo $_SESSION["username"]; ?> </div>
         <table class="profile-info">
           <tr>
@@ -174,7 +179,7 @@ if (!isset($_SESSION['user_id'])) {
           while ($row = $result->fetch_assoc()) {
             echo '<div class="post m-3 rounded bg-light" data-post-id="' . $row['post_id'] . '">';
             echo '<div class="profile px-3 pt-3">';
-            echo '<img src="https://picsum.photos/200?' . $row['post_id'] . '" class="rounded-circle" width="40" height="40">';
+            echo '<img src="'. $row['profile'].'" class="rounded-circle" width="40" height="40">';
             echo '<span class="ms-2 font-monospace">' . $row['username'] . '</span>';
             echo '<span class="text-secondary ms-4" style="font-size:12px;">' . date("F j, Y, g:i a", strtotime($row['post_date'])) . '</span>';
             if ($_SESSION["user_id"] == $row['user_id']) {

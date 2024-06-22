@@ -26,7 +26,6 @@ $user_id = $_SESSION['user_id'];
 </head>
 
 <body>
-  <?php echo $error; ?>
   <!-- MechiConnect Heading -->
   <nav class="MechiLogo ps-3 pe- pt-2 pb-2 navbar navbar-dark navbar-expand-lg fixed-top">
     <div class="container-fluid">
@@ -113,15 +112,21 @@ $user_id = $_SESSION['user_id'];
       $profile = isset($_FILES['profile']) ? $_FILES['profile'] : false;
 
       if ($profile) {
+
+        function validate($str) {
+          return trim(htmlspecialchars($str));
+        }
+
         $from = $profile['tmp_name'];
         $filename = $profile['full_path'];
-        $target_dir = "images/profile/$username/";
+        $target_dir = "images/";
 
         if (!file_exists($target_dir)) {
           mkdir($target_dir, 777, true);
         }
         $to = $target_dir . $filename;
 
+  
         if (!move_uploaded_file($from, $to)) {
           $errro =  "failed to save image to $to";
           $profile = false;
@@ -132,10 +137,16 @@ $user_id = $_SESSION['user_id'];
         $profile = false;
       }
 
-      if (!$profile) {
-        if (!($email && $username)) {
-          $error = "Field should not be empty.";
-        }
+      if (empty($_POST['username'])) {
+        $usernameError = 'User name field should not be empty';
+      } else {
+        $username = $_POST['username'];
+    
+
+      // if (!$profile) {
+      //   if (!($email && $username)) {
+      //     $error = "Field should not be empty.";
+      //   }
 
         if ($password && $confirm_password) {
           if ($password != $confirm_password) {
@@ -179,7 +190,7 @@ $user_id = $_SESSION['user_id'];
     <!-- Profile Section -->
     <div class="col-4 p-5 profile-section">
       <div class="profilepn">
-        <form method="POST">
+        <form method="POST" action="profileinfo.php">
         </form>
         <img onclick="document.getElementById('profile').click()" src="<?php echo $row['profile'] ?>" class="rounded-circle profile-pic" width="240" height="240">
         <div class="profile-name p-4"> <?php echo $_SESSION["username"]; ?> </div>
@@ -221,6 +232,7 @@ $user_id = $_SESSION['user_id'];
             </div>
             <div class="col-sm-9 text-secondary">
               <input type="text" name="username" class="form-control" value="<?php echo isset($_POST['username']) ? $_POST['username'] : $row['username'] ?> ">
+              <span class="error text-danger"><?php if (isset($usernameError)) echo $usernameError ?></span>
             </div>
           </div>
           <hr>
@@ -230,6 +242,7 @@ $user_id = $_SESSION['user_id'];
             </div>
             <div class="col-sm-9 text-secondary">
               <input type="text" name="email" class="form-control" value="<?php echo isset($_POST['email']) ? $_POST['email'] : $row['email'] ?>">
+              <span class="error text-danger"><?php if (isset($emailError)) echo $emailError ?></span>
             </div>
           </div>
           <hr>
@@ -248,6 +261,7 @@ $user_id = $_SESSION['user_id'];
             </div>
             <div class="col-sm-9 text-secondary">
               <input type="text" name="address" class="form-control" value="<?php echo isset($_POST['address']) ? $_POST['address'] :  $row['address'] ?>">
+              <span class="error text-danger"><?php if (isset($addressError)) echo $addressError ?></span>
             </div>
           </div>
           <hr>
@@ -263,6 +277,7 @@ $user_id = $_SESSION['user_id'];
             </div>
             <div class="col-sm-9 text-secondary mt-1">
               <input type="password" name="confirm_password" class="form-control" placeholder="******"> (Confirm password)
+              <span class="error text-danger"><?php if (isset($addressError)) echo $addressError ?></span>
             </div>
           </div>
           <hr>
@@ -281,25 +296,6 @@ $user_id = $_SESSION['user_id'];
 
 
   <!-- cev <br> brnfr <br> rfrk <br> brjfr <br>rkbfe <br> rbfjr <br> rbf <br> rbfr <br> rjfkr <br> rfkr rhfr <br> rhifr <br> brfjr <br> rbjkfhr <br> uefigsf <br> fbesf <br> rbf <br> -->
-  <script>
-    const saveChanges = document.querySelector("#save-changes"),
-      cancelChanges = document.querySelector("#cancel-changes")
-    header = document.querySelector(".MechiLogo"),
-      main = document.querySelector(".main-section"),
-      popUp = document.querySelector(".pop-up");
-
-    saveChanges.addEventListener("click", (e) => {
-      header.classList.add("show");
-      main.classList.add("show");
-      e.preventDefault;
-    });
-
-    cancelChanges.addEventListener("click", () => {
-      header.classList.remove("show");
-      main.classList.remove("show");
-      e.preventDefault;
-    })
-  </script>
 
 
 </body>

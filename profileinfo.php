@@ -6,6 +6,11 @@ if (!isset($_SESSION['user_id'])) {
   header("Location: intro.php");
   exit;
 }
+
+$user_id= $_SESSION['user_id'];
+$sql= "SELECT * FROM user where user_id='$user_id'";
+$result= $conn->query($sql);
+$row = $result->fetch_assoc();
 ?>
 
 
@@ -101,7 +106,7 @@ if (!isset($_SESSION['user_id'])) {
     <!-- Profile Section -->
     <div class="col-4 p-5 profile-section">
       <div class="profilepn">
-        <img src="https://picsum.photos/200?' . $row['post_id'] . '" class="rounded-circle profile-pic" width="240" height="240">
+        <img src="<?php echo $row['profile'] ?>" class="rounded-circle profile-pic" width="240" height="240">
         <div class="profile-name p-4"> <?php echo $_SESSION["username"]; ?> </div>
         <table class="profile-info">
           <tr>
@@ -128,7 +133,7 @@ if (!isset($_SESSION['user_id'])) {
                   <h6 class="mb-0">Username</h6>
                 </div>
                 <div class="username-edit col-sm-9 text-secondary">
-                  Catmemer
+                <?php echo $row['username'] ?>
                 </div>
               </div>
               <hr>
@@ -137,7 +142,7 @@ if (!isset($_SESSION['user_id'])) {
                   <h6 class="mb-0">Email</h6>
                 </div>
                 <div class="col-sm-9 text-secondary">
-                  Catmemer@gmail.com
+                <?php echo $row['email'] ?>
                 </div>
               </div>
               <hr>
@@ -146,7 +151,7 @@ if (!isset($_SESSION['user_id'])) {
                   <h6 class="mb-0">Phone</h6>
                 </div>
                 <div class="col-sm-9 text-secondary">
-                  +977 9812345678
+                <?php echo $row['phone'] ?>
                 </div>
               </div>
               <hr>
@@ -155,7 +160,7 @@ if (!isset($_SESSION['user_id'])) {
                   <h6 class="mb-0">Address</h6>
                 </div>
                 <div class="col-sm-9 text-secondary">
-                  Bhadrapur, Jhapa, Nepal
+                <?php echo $row['address'] ?>
                 </div>
               </div>
               <hr>

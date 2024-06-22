@@ -23,7 +23,7 @@ $sql= "CREATE TABLE IF NOT EXISTS  user(
     email varchar(200) unique not null,
     phone VARCHAR(20),
     address text,
-    profile TEXT,
+    profile TEXT DEFAULT 'images/user.png',
     reg_date date);";
 
 $conn->query($sql);

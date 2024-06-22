@@ -275,15 +275,15 @@ button{
 }
 
 .save-button{
-    background-color: #2ec97e;
-}
+        background-color: #3AAFA9;
+    }
 
-.cancel-button{
-  background-color: #787b7b;
-  border: 1px solid #787b7b;
-}
+    .cancel-button{
+      background-color: #787b7b;
+      border: 1px solid #787b7b;
+  }
 
-.cancel-button:hover {
-  background-color: #5c5e5e; 
-  border: 1px solid #5c5e5e; 
-}
+    .cancel-button:hover {
+      background-color: #5c5e5e; 
+      border: 1px solid #5c5e5e; 
+  }
