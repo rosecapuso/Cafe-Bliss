@@ -83,7 +83,7 @@ $user_id = $_SESSION['user_id'];
             <button class="profile-button nav-link">
               <i class="fa-regular fa-user"></i>
               <ul class="ps-2 pt-2 pb-2 profile-drop bg-light text-dark">
-                <li><a href="userprofile.php"><i class="fa-regular fa-user"></i> &nbsp; My Profile</a></li>
+                <li onclicl="window.location = /userprofile.php"><i class="fa-regular fa-user"></i> &nbsp; My Profile</li>
                 <li onclick="window.location = '/logout.php'"><i class="fa-solid fa-right-from-bracket"></i> <span href="/logout.php">&nbsp; Logout</span></li>
               </ul>
             </button>
