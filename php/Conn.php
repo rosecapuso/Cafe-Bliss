@@ -35,7 +35,7 @@ $sql= "CREATE TABLE IF NOT EXISTS  post(
     post_content text not null,
     post_up_votes decimal(10,0) DEFAULT 0,
     post_down_votes decimal(10,0) DEFAULT 0,
-    post_date date,
+    post_date timestamp,
     user_id int,
     foreign key(user_id) references user(user_id)
     );";

@@ -293,3 +293,7 @@
       background-color: #5c5e5e; 
       border: 1px solid #5c5e5e; 
   }
+
+  .error{
+    color: red;
+  }

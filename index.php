@@ -114,6 +114,9 @@ if (!isset($_SESSION['user_id'])) {
       <form class="postbox m-3 p-3 ms-3 mt-3 hidden" method="post" action="#" id="postForm">
         <textarea placeholder="Write your new post..." class="form-control" name="new_post" id="new_post" cols="30" rows="5"></textarea>
         <div class="button-group mt-2 text-end">
+        <span class="btn text-light" id="Anonymous Check">
+            
+          </span>
           <span class="btn text-light" id="postButton">
             <i class="far fa-pen-to-square"></i>
             <input type="submit" name="create" class="btn text-light" id="postButton" value="Post">

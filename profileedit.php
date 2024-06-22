@@ -99,7 +99,8 @@ $user_id = $_SESSION['user_id'];
   <section class="main-section">
 
     <?php
-    $error = null;
+    $usernameError= null;
+    $passwordError= null;
 
     // Update account
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
@@ -112,10 +113,6 @@ $user_id = $_SESSION['user_id'];
       $profile = isset($_FILES['profile']) ? $_FILES['profile'] : false;
 
       if ($profile) {
-        function validate($str)
-        {
-          return trim(htmlspecialchars($str));
-        }
 
         $from = $profile['tmp_name'];
         $filename = $profile['full_path'];
@@ -141,18 +138,16 @@ $user_id = $_SESSION['user_id'];
         $usernameError = 'User name field should not be empty';
       } else {
         $username = $_POST['username'];
-
-        // if (!$profile) {
-        //   if (!($email && $username)) {
-        //     $error = "Field should not be empty.";
-        //   }
+      }
 
         if ($password && $confirm_password) {
           if ($password != $confirm_password) {
-            $error = "Both password don't match.";
+            $passwordError = "Both password don't match.";
+          }
+          else{
+            $password = password_hash($password, PASSWORD_DEFAULT);
           }
         }
-      }
 
       function isValidEmail($email)
       {
@@ -172,8 +167,27 @@ $user_id = $_SESSION['user_id'];
         $email_error = "Invalid email address";
       }
 
+      function isValidPhone($phone)
+      {
+        // Define the regular expression pattern for validating an email address
+        $ph_pattern = "/^(?:\+97798|\b98)\d{8}$/";
+
+
+        // Use preg_match to check if the email matches the pattern
+        if (preg_match($ph_pattern, $phone)) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+
+      $phoneError = null;
+      if ($email && !isValidPhone($phone)) {
+        $phoneError = "Invalid phone number";
+      }
+
       // If no errors, continue
-      if (!$error) {
+      if (!$email_error && !$usernameError && !$passwordError) {
         $sql = "SELECT * FROM user WHERE user_id='$user_id' LIMIT 1";
 
         $result = $conn->query($sql);
@@ -228,16 +242,6 @@ $user_id = $_SESSION['user_id'];
 
     <!--Profile Edit Section-->
     <div class="col-8 Userpage px-3">
-
-
-
-      <?php
-      if ($error != null) {
-        echo $error;
-      }
-
-
-      ?>
       <form class="card m-3" method="POST" enctype="multipart/form-data">
         <input class="d-none" type="file" accept="image/*" id="profile" name="profile" onchange="this.form.submit()">
 
@@ -269,6 +273,7 @@ $user_id = $_SESSION['user_id'];
             </div>
             <div class="col-sm-9 text-secondary">
               <input type="text" name="phone" class="form-control" value="<?php echo isset($_POST['phone']) ? $_POST['phone'] : $row['phone'] ?>">
+              <span class="error text-danger"><?php if (isset($phoneError)) echo $phoneError ?></span>
             </div>
           </div>
           <hr>
@@ -278,7 +283,6 @@ $user_id = $_SESSION['user_id'];
             </div>
             <div class="col-sm-9 text-secondary">
               <input type="text" name="address" class="form-control" value="<?php echo isset($_POST['address']) ? $_POST['address'] :  $row['address'] ?>">
-              <span class="error text-danger"><?php if (isset($addressError)) echo $addressError ?></span>
             </div>
           </div>
           <hr>
@@ -294,7 +298,7 @@ $user_id = $_SESSION['user_id'];
             </div>
             <div class="col-sm-9 text-secondary mt-1">
               <input type="password" name="confirm_password" class="form-control" placeholder="******"> (Confirm password)
-              <span class="error text-danger"><?php if (isset($addressError)) echo $addressError ?></span>
+              <div class="error text-danger col-sm-9"><?php if (isset($passwordError)) echo $passwordError ?></div>
             </div>
           </div>
           <hr>
