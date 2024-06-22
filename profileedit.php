@@ -112,8 +112,8 @@ $user_id = $_SESSION['user_id'];
       $profile = isset($_FILES['profile']) ? $_FILES['profile'] : false;
 
       if ($profile) {
-
-        function validate($str) {
+        function validate($str)
+        {
           return trim(htmlspecialchars($str));
         }
 
@@ -126,7 +126,7 @@ $user_id = $_SESSION['user_id'];
         }
         $to = $target_dir . $filename;
 
-  
+
         if (!move_uploaded_file($from, $to)) {
           $errro =  "failed to save image to $to";
           $profile = false;
@@ -141,12 +141,11 @@ $user_id = $_SESSION['user_id'];
         $usernameError = 'User name field should not be empty';
       } else {
         $username = $_POST['username'];
-    
 
-      // if (!$profile) {
-      //   if (!($email && $username)) {
-      //     $error = "Field should not be empty.";
-      //   }
+        // if (!$profile) {
+        //   if (!($email && $username)) {
+        //     $error = "Field should not be empty.";
+        //   }
 
         if ($password && $confirm_password) {
           if ($password != $confirm_password) {
@@ -155,6 +154,23 @@ $user_id = $_SESSION['user_id'];
         }
       }
 
+      function isValidEmail($email)
+      {
+        // Define the regular expression pattern for validating an email address
+        $pattern = "/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/";
+
+        // Use preg_match to check if the email matches the pattern
+        if (preg_match($pattern, $email)) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+
+      $email_error = null;
+      if ($email && !isValidEmail($email)) {
+        $email_error = "Invalid email address";
+      }
 
       // If no errors, continue
       if (!$error) {
@@ -231,7 +247,7 @@ $user_id = $_SESSION['user_id'];
               <h6 class="mb-0">Username</h6>
             </div>
             <div class="col-sm-9 text-secondary">
-              <input type="text" name="username" class="form-control" value="<?php echo isset($_POST['username']) ? $_POST['username'] : $row['username'] ?> ">
+              <input type="text" name="username" class="form-control" required value="<?php echo isset($_POST['username']) ? $_POST['username'] : $row['username'] ?> ">
               <span class="error text-danger"><?php if (isset($usernameError)) echo $usernameError ?></span>
             </div>
           </div>
@@ -241,8 +257,9 @@ $user_id = $_SESSION['user_id'];
               <h6 class="mb-0">Email</h6>
             </div>
             <div class="col-sm-9 text-secondary">
-              <input type="text" name="email" class="form-control" value="<?php echo isset($_POST['email']) ? $_POST['email'] : $row['email'] ?>">
-              <span class="error text-danger"><?php if (isset($emailError)) echo $emailError ?></span>
+              <input type="text" name="email" class="form-control" required value="<?php echo isset($_POST['email']) ? $_POST['email'] : $row['email']; ?>">
+
+              <span class="error text-danger"><?php if (isset($email_error)) echo $email_error ?></span>
             </div>
           </div>
           <hr>
