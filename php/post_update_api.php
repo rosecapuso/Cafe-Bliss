@@ -1,23 +1,25 @@
 <?php
-include("Conn.php");
-session_start();
+include ('Conn.php');
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $post_id = $_GET['post_id'];
-    $user_id = $_SESSION['user_id'];
-    $new_content = $_POST['new_content'];
-
-    // Prepare SQL statement to update post content
-    $stmt = $conn->prepare("UPDATE post SET post_content = ? WHERE post_id = ? AND user_id = ?");
-    $stmt->bind_param("sii", $new_content, $post_id, $user_id);
-
-    // Execute the statement
-    if ($stmt->execute()) {
-        echo 'OK'; // Successful update
-    } else {
-        echo 'Failed'; // Update failed
-    }
-    $stmt->close(); // Close the prepared statement
+if (!isset($_POST['new_content']) || !isset($_GET['post_id'])) {
+    echo "Invalid request.";
+    exit;
 }
-?>
 
+$post_id = $_GET['post_id'];
+$new_content = $conn->real_escape_string($_POST['new_content']);
+$isanonymous = isset($_POST['isanonymous']) ? (int)$_POST['isanonymous'] : null;
+
+if ($isanonymous === null) {
+    $sql = "UPDATE post SET post_content='$new_content' WHERE post_id='$post_id'";
+} else {
+    $sql = "UPDATE post SET post_content='$new_content', isanonymous='$isanonymous' WHERE post_id='$post_id'";
+}
+
+if ($conn->query($sql) === TRUE) {
+    echo "Post updated successfully";
+} else {
+    echo "Error updating post: " . $conn->error;
+}
+
+$conn->close();

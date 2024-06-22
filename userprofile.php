@@ -105,7 +105,8 @@ if ($result->num_rows > 0) {
             <button class="profile-button nav-link">
               <i class="fa-regular fa-user"></i>
               <ul class="ps-2 pt-2 pb-2 profile-drop bg-light text-dark">
-                <li onclick="window.location = '/userprofile.php'"><i class="fa-regular fa-user"></i> &nbsp; My Profile</li>
+                <li onclick="window.location = '/userprofile.php'"><i class="fa-regular fa-user"></i> &nbsp; My Profile
+                </li>
                 <li onclick="window.location = '/logout.php'"><i class="fa-solid fa-right-from-bracket"></i> <span
                     href="/logout.php">&nbsp; Logout</span></li>
               </ul>
@@ -156,7 +157,7 @@ if ($result->num_rows > 0) {
 
       <!-- PostBox Section -->
       <form class="postbox m-3 p-3 ms-3 mt-3 hidden" method="post" action="?redirect_url=userprofile.php" id="postForm">
-      <textarea placeholder="Write your new post..." class="form-control" name="new_post" id="new_post" cols="30"
+        <textarea placeholder="Write your new post..." class="form-control" name="new_post" id="new_post" cols="30"
           rows="5"></textarea>
         <div class="button-group mt-2 text-end">
           <span class="btn text-light" id="checkanonymous">
@@ -202,10 +203,7 @@ if ($result->num_rows > 0) {
             echo '<div class="profile px-3 pt-3">';
             echo '<img src="' . htmlspecialchars($row['profile']) . '" class="rounded-circle" width="40" height="40">';
             echo '<span class="ms-2 font-monospace">' . htmlspecialchars($row['username']) . '</span>';
-            echo '<span class="text-secondary ms-4" style="font-size:12px;">' . date(
-              "F j, Y, g:i a",
-              strtotime($row['post_date'])
-            ) . '</span>';
+            echo '<span class="text-secondary ms-4" style="font-size:12px;">' . date("F j, Y, g:i a", strtotime($row['post_date'])) . '</span>';
 
             // Check if the post was made anonymously
             if ($row['isanonymous'] == 1) {
@@ -216,83 +214,57 @@ if ($result->num_rows > 0) {
               echo '<button class="postmenumenu">';
               echo '<i class="fa-solid fa-ellipsis"></i>';
               echo '<ul class="postmenudrop">';
-              echo '<li
-                  onclick="editPost(' . $row['post_id'] . ', \'' . htmlspecialchars($row['post_content']) . '\')"><i
-                    class="fa-solid fa-pen-to-square"></i> &nbsp; <span>Edit</span></li>';
-              echo '<li onclick="deletePost(' . $row['post_id'] . ')"><i class="fa-solid fa-trash"></i> &nbsp; Delete
-                </li>';
+              echo '<li onclick="editPost(' . $row['post_id'] . ', \'' . htmlspecialchars($row['post_content']) . '\', ' . $row['isanonymous'] . ')"><i class="fa-solid fa-pen-to-square"></i> &nbsp; <span>Edit</span></li>';
+              echo '<li onclick="deletePost(' . $row['post_id'] . ')"><i class="fa-solid fa-trash"></i> &nbsp; Delete</li>';
               echo '</ul>';
               echo '</button>';
             }
             echo '</div>';
-            echo '
-          <hr>';
+            echo '<hr>';
             echo '<div class="pt-2 pb-4 px-2 userpost" id="postContent_' . $row['post_id'] . '">';
             echo htmlspecialchars($row['post_content']); // Output post content
             echo '</div>';
             echo '<div class="postmenu rounded p-2">';
-            echo '<button onclick="upvote(' . $row['post_id'] . ')"
-              class="btn px-3 text-light border border-white rounded-pill"> <span id="up' . $row['post_id'] . '">' .
-              $row["post_up_votes"] . '</span> <i class="ms-2 fa-lg fa-regular fa-circle-up"></i></button>';
-            echo '<button onclick="downvote(' . $row['post_id'] . ')"
-              class="ms-2 btn px-3 text-light border border-white rounded-pill"><span id="down' . $row['post_id'] . '">'
-              . $row["post_down_votes"] . '</span><i class="ms-2 fa-regular fa-circle-down"></i></button>';
-            echo '<button id="commentbutton-' . $row['post_id'] . '" class="btn ms-2 text-light comment-button"
-              data-post-id="' . $row['post_id'] . '"><i class="fa-regular fa-comment"></i></button>';
+            echo '<button onclick="upvote(' . $row['post_id'] . ')" class="btn px-3 text-light border border-white rounded-pill"> <span id="up' . $row['post_id'] . '">' . $row["post_up_votes"] . '</span> <i class="ms-2 fa-lg fa-regular fa-circle-up"></i></button>';
+            echo '<button onclick="downvote(' . $row['post_id'] . ')" class="ms-2 btn px-3 text-light border border-white rounded-pill"><span id="down' . $row['post_id'] . '">' . $row["post_down_votes"] . '</span><i class="ms-2 fa-regular fa-circle-down"></i></button>';
+            echo '<button id="commentbutton-' . $row['post_id'] . '" class="btn ms-2 text-light comment-button" data-post-id="' . $row['post_id'] . '"><i class="fa-regular fa-comment"></i></button>';
             echo '</div>';
             echo '<div id="comments-' . $row['post_id'] . '" class="comments rounded p-2 hidden">';
-
             // Fetch and display comments for the post
             $postId = $row['post_id']; // Define $postId here
-            $commentSql = "SELECT comment.comment_content, user.username, user.profile
-            FROM comment
-            INNER JOIN user ON comment.user_id = user.user_id
-            WHERE comment.post_id = $postId
-            ORDER BY comment.comment_id DESC";
+            $commentSql = "SELECT comment.comment_content, user.username, user.profile FROM comment INNER JOIN user ON comment.user_id = user.user_id WHERE comment.post_id = $postId ORDER BY comment.comment_id DESC";
             $commentResult = $conn->query($commentSql);
-
             if ($commentResult->num_rows > 0) {
               while ($commentRow = $commentResult->fetch_assoc()) {
                 $profileImage = $commentRow['profile'] ? htmlspecialchars($commentRow['profile']) : 'images/user.png';
                 echo '<div class="usercomment ms-2 my-1">';
                 echo '<img src="' . $profileImage . '" class="rounded-circle" width="40" height="40">';
-                echo '<span class="ms-2 font-monospace"><strong>' . htmlspecialchars($commentRow['username']) .
-                  ':</strong> ';
+                echo '<span class="ms-2 font-monospace"><strong>' . htmlspecialchars($commentRow['username']) . ':</strong> ';
                 echo htmlspecialchars($commentRow['comment_content']);
                 echo '</span>';
                 echo '</div>';
-                echo '
-            <hr>';
+                echo '<hr>';
               }
             } else {
               echo '<div class="usercomment ms-2 my-1">';
               echo 'No comments yet.';
               echo '</div>';
-              echo '
-            <hr>';
+              echo '<hr>';
             }
-
             echo '<div class="usercomment ms-2 my-1 d-flex align-items-center">';
             echo '<img src="' . htmlspecialchars($profile) . '" class="rounded-circle" width="40" height="40">';
             echo '<input type="hidden" name="post_id" value="' . $row['post_id'] . '">';
-            echo '<form method="POST" action="/php/create-comment.php?redirect_url=/userprofile.php"
-                class="d-flex align-items-center ms-2" style="flex-grow: 1;">';
+            echo '<form method="POST" action="/php/create-comment.php?redirect_url=/userprofile.php" class="d-flex align-items-center ms-2" style="flex-grow: 1;">';
             echo '<input type="hidden" name="post_id" value="' . $row['post_id'] . '">';
-            echo '<input type="text" class="form-control me-2" name="new_comment" style="flex-grow: 1;"
-                  placeholder="Write comment..." />';
+            echo '<input type="text" class="form-control me-2" name="new_comment" style="flex-grow: 1;" placeholder="Write comment..." />';
             echo '<div class="button-group mt-1 text-end">';
-            echo '<button type="submit" class="btn btn-info btn-sm text-light"
-                    name="createcomment">Comment</button>';
+            echo '<button type="submit" class="btn btn-info btn-sm text-light" name="createcomment">Comment</button>';
             echo '</div>';
             echo '</form>';
             echo '</div>';
-            echo '
-          </div>';
-            echo '
-        </div>';
+            echo '</div>';
+            echo '</div>';
           }
-        } else {
-          echo '<div class="m-3 alert alert-info">No posts available.</div>';
         }
         ?>
 
@@ -370,36 +342,58 @@ if ($result->num_rows > 0) {
     }
 
 
-    function editPost(postId, default_content) {
+    // Check if the anonymous checkbox is checked or not
+    document.getElementById("checkanonymous").addEventListener("click", function () {
+      const checkBox = document.getElementById("isanonymous");
+      if (checkBox.checked == true) {
+        checkBox.value = 1;
+      } else {
+        checkBox.value = 0;
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const createButton = document.getElementById("createButton");
+      const postForm = document.getElementById("postForm");
+      const cancelButton = document.getElementById("cancelButton");
+
+      createButton.addEventListener("click", function (event) {
+        event.preventDefault();
+        postForm.classList.remove("hidden");
+      });
+
+      cancelButton.addEventListener("click", function (event) {
+        event.preventDefault();
+        postForm.classList.add("hidden");
+      });
+    });
+
+    function editPost(postId, default_content, isAnonymous) {
       // Hide the current post content and show the edit form
       let postElement = document.getElementById(`postContent_${postId}`);
       postElement.innerHTML = `
-            <div class="edit-form m-2">
-                <textarea class="form-control" id="editedContent_${postId}">${default_content}</textarea>
-                <div class="button-group mt-2 text-end">
-                    <button type="button" class="cancel-button btn btn-info btn-sm text-light" onclick="cancelEdit(${postId}, '${default_content}')">Cancel</button>
-                    <button type="button" class="save-button btn btn-info btn-sm text-light" onclick="saveEdit(${postId})">Save</button>
-                </div>
+        <div class="edit-form m-2">
+            <textarea class="form-control" id="editedContent_${postId}">${default_content}</textarea>
+            <input type="hidden" id="isAnonymous_${postId}" value="${isAnonymous}">
+            <div class="button-group mt-2 text-end">
+                <button type="button" class="cancel-button btn btn-info btn-sm text-light" onclick="cancelEdit(${postId}, '${default_content}')">Cancel</button>
+                <button type="button" class="save-button btn btn-info btn-sm text-light" onclick="saveEdit(${postId})">Save</button>
             </div>
-        `;
-    }
-
-    function cancelEdit(postId, default_content) {
-      // Cancel editing and revert back to the original post content
-      let postElement = document.getElementById(`postContent_${postId}`);
-      postElement.innerHTML = default_content;
+        </div>
+    `;
     }
 
     function saveEdit(postId) {
       // Save the edited content
       let editedContent = document.getElementById(`editedContent_${postId}`).value;
+      let isAnonymous = document.getElementById(`isAnonymous_${postId}`).value;
 
       fetch(`/php/post_update_api.php?post_id=${postId}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded"
         },
-        body: `new_content=${encodeURIComponent(editedContent)}`
+        body: `new_content=${encodeURIComponent(editedContent)}&isanonymous=${isAnonymous}`
       }).then((res) => {
         window.location.reload(); // Reload the page to reflect changes
       }).catch(error => {
@@ -407,6 +401,12 @@ if ($result->num_rows > 0) {
         alert("Failed to save edit");
       });
     }
+
+    function cancelEdit(postId, default_content) {
+      let postElement = document.getElementById(`postContent_${postId}`);
+      postElement.innerHTML = default_content;
+    }
+  </script>
   </script>
 
 
