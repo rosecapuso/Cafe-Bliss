@@ -1,7 +1,7 @@
 <?php
 session_start();
-include('php/Conn.php');
-include('php/create-post.php');
+include ('php/Conn.php');
+include ('php/create-post.php');
 
 if (!isset($_SESSION['user_id'])) {
   header("Location: intro.php");
@@ -24,10 +24,16 @@ $row = $result->fetch_assoc();
   <title>Document</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Candal&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Candal&family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="/styles/profile.css">
 </head>
 
@@ -40,7 +46,9 @@ $row = $result->fetch_assoc();
       <a class="pe-4 me-3 navbar-brand logo" href="index.php">Mechi<span>Connect</span></a>
 
       <!--Menubar-->
-      <button class="menubar navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="menubar navbar-toggler" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+        aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
 
@@ -50,7 +58,8 @@ $row = $result->fetch_assoc();
         <!--Searchbox-->
         <div class="pt-2 pb-2">
           <div class="d-flex input-group bg-light searchbox">
-            <input type="text" class="expand searchbox form-control" id="searchbox" placeholder="Search.." aria-label="Recipient's username" aria-describedby="basic-addon2">
+            <input type="text" class="expand searchbox form-control" id="searchbox" placeholder="Search.."
+              aria-label="Recipient's username" aria-describedby="basic-addon2">
             <div class="input-group-append">
               <button class="ms-2 btn btn-light rounded-circle" type="button">
                 <i class="fa-solid fa-magnifying-glass"></i>
@@ -90,7 +99,8 @@ $row = $result->fetch_assoc();
               <i class="fa-regular fa-user"></i>
               <ul class="ps-2 pt-2 pb-2 profile-drop bg-light text-dark">
                 <li><a href="userprofile.php"><i class="fa-regular fa-user"></i> &nbsp; My Profile</a></li>
-                <li onclick="window.location = '/logout.php'"><i class="fa-solid fa-right-from-bracket"></i> <span href="/logout.php">&nbsp; Logout</span></li>
+                <li onclick="window.location = '/logout.php'"><i class="fa-solid fa-right-from-bracket"></i> <span
+                    href="/logout.php">&nbsp; Logout</span></li>
               </ul>
             </button>
       </div>
@@ -121,7 +131,8 @@ $row = $result->fetch_assoc();
             <td>Following</td>
           </tr>
         </table>
-        <a href="profileinfo.php" class="edit-profile-btn btn btn-info text-light m-4"><i class="fa-solid fa-address-card"></i> Profile Info</a>
+        <a href="profileinfo.php" class="edit-profile-btn btn btn-info text-light m-4"><i
+            class="fa-solid fa-address-card"></i> Profile Info</a>
       </div>
     </div>
 
@@ -138,7 +149,8 @@ $row = $result->fetch_assoc();
 
       <!-- PostBox Section -->
       <form class="postbox m-3 p-3 ms-3 mt-3 hidden" method="post" action="?redirect_url=userprofile.php" id="postForm">
-        <textarea placeholder="Write your new post..." class="form-control" name="new_post" id="new_post" cols="30" rows="5"></textarea>
+        <textarea placeholder="Write your new post..." class="form-control" name="new_post" id="new_post" cols="30"
+          rows="5"></textarea>
         <div class="button-group mt-2 text-end">
           <span class="btn text-light" id="postButton">
             <i class="far fa-pen-to-square"></i>
@@ -169,7 +181,7 @@ $row = $result->fetch_assoc();
         <?php
         $user_id = $_SESSION['user_id'];
         $sql = "SELECT * FROM post 
-        INNER JOIN user ON post.user_iD = user.user_id 
+        INNER JOIN user ON post.user_id = user.user_id 
         WHERE user.user_id = '$user_id' 
         ORDER BY post_id DESC";
 
@@ -179,9 +191,15 @@ $row = $result->fetch_assoc();
           while ($row = $result->fetch_assoc()) {
             echo '<div class="post m-3 rounded bg-light" data-post-id="' . $row['post_id'] . '">';
             echo '<div class="profile px-3 pt-3">';
-            echo '<img src="'. $row['profile'].'" class="rounded-circle" width="40" height="40">';
+            echo '<img src="' . $row['profile'] . '" class="rounded-circle" width="40" height="40">';
             echo '<span class="ms-2 font-monospace">' . $row['username'] . '</span>';
             echo '<span class="text-secondary ms-4" style="font-size:12px;">' . date("F j, Y, g:i a", strtotime($row['post_date'])) . '</span>';
+
+            // Check if the post was made anonymously
+            if ($row['isanonymous'] == 1) {
+              echo '<span class="text-secondary ms-4" style="font-size:12px;"> Posted Anonymously</span>';
+            }
+
             if ($_SESSION["user_id"] == $row['user_id']) {
               echo '<button class="postmenumenu">';
               echo '<i class="fa-solid fa-ellipsis"></i>';
@@ -206,6 +224,7 @@ $row = $result->fetch_assoc();
         }
         ?>
 
+
       </div>
 
     </div>
@@ -227,7 +246,7 @@ $row = $result->fetch_assoc();
       createButton.classList.toggle('hidden');
     }
 
-    createButton.addEventListener('click', function(event) {
+    createButton.addEventListener('click', function (event) {
       event.preventDefault(); // Prevent the default form submission behavior
       togglePostForm();
     });

@@ -1,6 +1,6 @@
 <?php
 session_start();
-include('php/Conn.php');
+include ('php/Conn.php');
 
 if (!isset($_SESSION['user_id'])) {
   header("Location: intro.php");
@@ -18,10 +18,16 @@ $user_id = $_SESSION['user_id'];
   <title>Document</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Candal&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Candal&family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="/styles/profile.css">
 </head>
 
@@ -34,7 +40,9 @@ $user_id = $_SESSION['user_id'];
       <a class="pe-4 me-3 navbar-brand logo" href="index.php">Mechi<span>Connect</span></a>
 
       <!--Menubar-->
-      <button class="menubar navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="menubar navbar-toggler" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+        aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
 
@@ -44,7 +52,8 @@ $user_id = $_SESSION['user_id'];
         <!--Searchbox-->
         <div class="pt-2 pb-2">
           <div class="d-flex input-group bg-light searchbox">
-            <input type="text" class="expand searchbox form-control" id="searchbox" placeholder="Search.." aria-label="Recipient's username" aria-describedby="basic-addon2">
+            <input type="text" class="expand searchbox form-control" id="searchbox" placeholder="Search.."
+              aria-label="Recipient's username" aria-describedby="basic-addon2">
             <div class="input-group-append">
               <button class="ms-2 btn btn-light rounded-circle" type="button">
                 <i class="fa-solid fa-magnifying-glass"></i>
@@ -84,7 +93,8 @@ $user_id = $_SESSION['user_id'];
               <i class="fa-regular fa-user"></i>
               <ul class="ps-2 pt-2 pb-2 profile-drop bg-light text-dark">
                 <li><a href="userprofile.php"><i class="fa-regular fa-user"></i> &nbsp; My Profile</a></li>
-                <li onclick="window.location = '/logout.php'"><i class="fa-solid fa-right-from-bracket"></i> <span href="/logout.php">&nbsp; Logout</span></li>
+                <li onclick="window.location = '/logout.php'"><i class="fa-solid fa-right-from-bracket"></i> <span
+                    href="/logout.php">&nbsp; Logout</span></li>
               </ul>
             </button>
       </div>
@@ -99,8 +109,8 @@ $user_id = $_SESSION['user_id'];
   <section class="main-section">
 
     <?php
-    $usernameError= null;
-    $passwordError= null;
+    $usernameError = null;
+    $passwordError = null;
 
     // Update account
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
@@ -125,7 +135,7 @@ $user_id = $_SESSION['user_id'];
 
 
         if (!move_uploaded_file($from, $to)) {
-          $errro =  "failed to save image to $to";
+          $errro = "failed to save image to $to";
           $profile = false;
         } else {
           $profile = $to;
@@ -140,14 +150,13 @@ $user_id = $_SESSION['user_id'];
         $username = $_POST['username'];
       }
 
-        if ($password && $confirm_password) {
-          if ($password != $confirm_password) {
-            $passwordError = "Both password don't match.";
-          }
-          else{
-            $password = password_hash($password, PASSWORD_DEFAULT);
-          }
+      if ($password && $confirm_password) {
+        if ($password != $confirm_password) {
+          $passwordError = "Both password don't match.";
+        } else {
+          $password = password_hash($password, PASSWORD_DEFAULT);
         }
+      }
 
       function isValidEmail($email)
       {
@@ -187,7 +196,7 @@ $user_id = $_SESSION['user_id'];
       }
 
       // If no errors, continue
-      if (!$email_error && !$usernameError && !$passwordError) {
+      if (!$email_error && !$usernameError && !$passwordError && !$phoneError) {
         $sql = "SELECT * FROM user WHERE user_id='$user_id' LIMIT 1";
 
         $result = $conn->query($sql);
@@ -208,6 +217,8 @@ $user_id = $_SESSION['user_id'];
 
         $result = $conn->query($sql);
         $row = $result->fetch_assoc();
+
+        echo '<script>window.location = "/profileinfo.php" </script>';
       }
     } else {
       $sql = "SELECT * FROM user WHERE user_id='$user_id' LIMIT 1";
@@ -222,7 +233,8 @@ $user_id = $_SESSION['user_id'];
       <div class="profilepn">
         <form method="POST" action="profileinfo.php">
         </form>
-        <img onclick="document.getElementById('profile').click()" src="<?php echo $row['profile'] ?>" class="rounded-circle profile-pic" width="240" height="240">
+        <img onclick="document.getElementById('profile').click()" src="<?php echo $row['profile'] ?>"
+          class="rounded-circle profile-pic" width="240" height="240">
         <div class="profile-name p-4"> <?php echo $_SESSION["username"]; ?> </div>
         <table class="profile-info">
           <tr>
@@ -236,7 +248,8 @@ $user_id = $_SESSION['user_id'];
             <td>Following</td>
           </tr>
         </table>
-        <a href="userprofile.php" class="edit-profile-btn btn btn-info text-light m-4"><i class="fa-solid fa-arrow-right-from-bracket"></i> Back</a>
+        <a href="userprofile.php" class="edit-profile-btn btn btn-info text-light m-4"><i
+            class="fa-solid fa-arrow-right-from-bracket"></i> Back</a>
       </div>
     </div>
 
@@ -251,38 +264,45 @@ $user_id = $_SESSION['user_id'];
               <h6 class="mb-0">Username</h6>
             </div>
             <div class="col-sm-9 text-secondary">
-              <input type="text" name="username" class="form-control" required value="<?php echo isset($_POST['username']) ? $_POST['username'] : $row['username'] ?> ">
-              <span class="error text-danger"><?php if (isset($usernameError)) echo $usernameError ?></span>
+              <input type="text" name="username" class="form-control" required
+                value="<?php echo isset($_POST['username']) ? $_POST['username'] : $row['username'] ?> ">
+              <span class="error text-danger"><?php if (isset($usernameError))
+                echo $usernameError ?></span>
+              </div>
             </div>
-          </div>
-          <hr>
-          <div class="row">
-            <div class="col-sm-3">
-              <h6 class="mb-0">Email</h6>
-            </div>
-            <div class="col-sm-9 text-secondary">
-              <input type="text" name="email" class="form-control" required value="<?php echo isset($_POST['email']) ? $_POST['email'] : $row['email']; ?>">
+            <hr>
+            <div class="row">
+              <div class="col-sm-3">
+                <h6 class="mb-0">Email</h6>
+              </div>
+              <div class="col-sm-9 text-secondary">
+                <input type="text" name="email" class="form-control" required
+                  value="<?php echo isset($_POST['email']) ? $_POST['email'] : $row['email']; ?>">
 
-              <span class="error text-danger"><?php if (isset($email_error)) echo $email_error ?></span>
+              <span class="error text-danger"><?php if (isset($email_error))
+                echo $email_error ?></span>
+              </div>
             </div>
-          </div>
-          <hr>
-          <div class="row">
-            <div class="col-sm-3">
-              <h6 class="mb-0">Phone</h6>
+            <hr>
+            <div class="row">
+              <div class="col-sm-3">
+                <h6 class="mb-0">Phone</h6>
+              </div>
+              <div class="col-sm-9 text-secondary">
+                <input type="text" name="phone" class="form-control"
+                  value="<?php echo isset($_POST['phone']) ? $_POST['phone'] : $row['phone'] ?>">
+              <span class="error text-danger"><?php if (isset($phoneError))
+                echo $phoneError ?></span>
+              </div>
             </div>
-            <div class="col-sm-9 text-secondary">
-              <input type="text" name="phone" class="form-control" value="<?php echo isset($_POST['phone']) ? $_POST['phone'] : $row['phone'] ?>">
-              <span class="error text-danger"><?php if (isset($phoneError)) echo $phoneError ?></span>
-            </div>
-          </div>
-          <hr>
-          <div class="row">
-            <div class="col-sm-3">
-              <h6 class="mb-0">Address</h6>
-            </div>
-            <div class="col-sm-9 text-secondary">
-              <input type="text" name="address" class="form-control" value="<?php echo isset($_POST['address']) ? $_POST['address'] :  $row['address'] ?>">
+            <hr>
+            <div class="row">
+              <div class="col-sm-3">
+                <h6 class="mb-0">Address</h6>
+              </div>
+              <div class="col-sm-9 text-secondary">
+                <input type="text" name="address" class="form-control"
+                  value="<?php echo isset($_POST['address']) ? $_POST['address'] : $row['address'] ?>">
             </div>
           </div>
           <hr>
@@ -297,28 +317,32 @@ $user_id = $_SESSION['user_id'];
               <!-- blank -->
             </div>
             <div class="col-sm-9 text-secondary mt-1">
-              <input type="password" name="confirm_password" class="form-control" placeholder="******"> (Confirm password)
-              <div class="error text-danger col-sm-9"><?php if (isset($passwordError)) echo $passwordError ?></div>
+              <input type="password" name="confirm_password" class="form-control" placeholder="******"> (Confirm
+              password)
+              <div class="error text-danger col-sm-9"><?php if (isset($passwordError))
+                echo $passwordError ?></div>
+              </div>
+            </div>
+            <hr>
+            <div class="row">
+              <div class="col-sm-12">
+                <button type="submit" class="edit-button btn btn-info text-light" href="profileinfo.php"
+                  id="save-changes"><i class="fa-regular fa-bookmark"></i> &nbsp;Save Changes</button>
+                <a class="edit-button btn btn-info text-light" href="profileinfo.php" id="cancel-changes"><i
+                    class="fa-solid fa-xmark"></i> &nbsp; Cancel</a>
+              </div>
             </div>
           </div>
-          <hr>
-          <div class="row">
-            <div class="col-sm-12">
-              <button type="submit" class="edit-button btn btn-info text-light" href="profileinfo.php" id="save-changes"><i class="fa-regular fa-bookmark"></i> &nbsp;Save Changes</button>
-              <a class="edit-button btn btn-info text-light" href="profileinfo.php" id="cancel-changes"><i class="fa-solid fa-xmark"></i> &nbsp; Cancel</a>
-            </div>
-          </div>
-        </div>
-    </div>
-    </div>
-    </div>
+      </div>
+      </div>
+      </div>
 
-  </section>
+    </section>
 
 
-  <!-- cev <br> brnfr <br> rfrk <br> brjfr <br>rkbfe <br> rbfjr <br> rbf <br> rbfr <br> rjfkr <br> rfkr rhfr <br> rhifr <br> brfjr <br> rbjkfhr <br> uefigsf <br> fbesf <br> rbf <br> -->
+    <!-- cev <br> brnfr <br> rfrk <br> brjfr <br>rkbfe <br> rbfjr <br> rbf <br> rbfr <br> rjfkr <br> rfkr rhfr <br> rhifr <br> brfjr <br> rbjkfhr <br> uefigsf <br> fbesf <br> rbf <br> -->
 
 
-</body>
+  </body>
 
-</html>
+  </html>

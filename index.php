@@ -1,7 +1,7 @@
 <?php
 session_start();
-include('php/Conn.php');
-include('php/create-post.php');
+include ('php/Conn.php');
+include ('php/create-post.php');
 
 if (!isset($_SESSION['user_id'])) {
   header("Location:intro.php");
@@ -18,10 +18,16 @@ if (!isset($_SESSION['user_id'])) {
   <title>Document</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Candal&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Candal&family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="/styles/home.css">
 
 </head>
@@ -35,7 +41,9 @@ if (!isset($_SESSION['user_id'])) {
       <a class="pe-4 me-3 navbar-brand logo" href="/">Mechi<span>Connect</span></a>
 
       <!--Menubar-->
-      <button class="menubar navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="menubar navbar-toggler" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+        aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
 
@@ -45,7 +53,8 @@ if (!isset($_SESSION['user_id'])) {
         <!--Searchbox-->
         <div class="pt-2 pb-2">
           <div class="d-flex input-group bg-light searchbox">
-            <input type="text" class="expand searchbox form-control" id="searchbox" placeholder="Search.." aria-label="Recipient's username" aria-describedby="basic-addon2">
+            <input type="text" class="expand searchbox form-control" id="searchbox" placeholder="Search.."
+              aria-label="Recipient's username" aria-describedby="basic-addon2">
             <div class="input-group-append">
               <button class="ms-2 btn btn-light rounded-circle" type="button">
                 <i class="fa-solid fa-magnifying-glass"></i>
@@ -72,7 +81,7 @@ if (!isset($_SESSION['user_id'])) {
                 </div>
                 <div class="More mb-3">
                   <a href="#">
-                     More <i class="fa-solid fa-caret-down"></i>
+                    More <i class="fa-solid fa-caret-down"></i>
                   </a>
                 </div>
               </div>
@@ -112,10 +121,12 @@ if (!isset($_SESSION['user_id'])) {
 
       <!-- PostBox Section -->
       <form class="postbox m-3 p-3 ms-3 mt-3 hidden" method="post" action="#" id="postForm">
-        <textarea placeholder="Write your new post..." class="form-control" name="new_post" id="new_post" cols="30" rows="5"></textarea>
+        <textarea placeholder="Write your new post..." class="form-control" name="new_post" id="new_post" cols="30"
+          rows="5"></textarea>
         <div class="button-group mt-2 text-end">
-        <span class="btn text-light" id="Anonymous Check">
-            
+          <span class="btn text-light" id="checkanonymous">
+            <input class="form-check-input" type="checkbox" name="isanonymous" id="isanonymous" value="1">
+            <label class="form-check-label" for="isanonymous">Post Anonymously</label>
           </span>
           <span class="btn text-light" id="postButton">
             <i class="far fa-pen-to-square"></i>
@@ -151,9 +162,18 @@ if (!isset($_SESSION['user_id'])) {
           while ($row = $result->fetch_assoc()) {
             echo '<div class="post m-3 rounded bg-light" data-post-id="' . $row['post_id'] . '">';
             echo '<div class="profile px-3 pt-3">';
-            echo '<img src="'. $row['profile'] . '" class="rounded-circle" width="40" height="40">';
-            echo '<span class="ms-2 font-monospace">' . $row['username'] . '</span>';
+
+            // Determine profile picture based on isanonymous flag
+            $profileImage = $row['isanonymous'] == 1 ? 'images/user.png' : $row['profile'];
+
+            echo '<img src="' . $profileImage . '" class="rounded-circle" width="40" height="40">';
+
+            // Display "Anonymous" if isanonymous is 1, otherwise display the username
+            $displayUsername = $row['isanonymous'] == 1 ? 'Anonymous' : $row['username'];
+
+            echo '<span class="ms-2 font-monospace">' . $displayUsername . '</span>';
             echo '<span class="text-secondary ms-4" style="font-size:12px;">' . date("F j, Y, g:i a", strtotime($row['post_date'])) . '</span>';
+
             if ($_SESSION["user_id"] == $row['user_id']) {
               echo '<button class="postmenumenu">';
               echo '<i class="fa-solid fa-ellipsis"></i>';
@@ -179,10 +199,8 @@ if (!isset($_SESSION['user_id'])) {
         ?>
 
 
-
-
         <!-- Other user posts -->
-        <!-- <div class="post m-3 rounded bg-light">
+        <div class="post m-3 rounded bg-light">
           <div class="profile px-3 pt-3">
             <img src="images/user.png" class="rounded-circle" width="40" height="40">
             <span class="ms-2">
@@ -206,9 +224,33 @@ if (!isset($_SESSION['user_id'])) {
           <div class="postmenu rounded p-2">
             <button class="btn text-light"><i class="fa-regular fa-circle-up"></i></button>
             <button class="btn text-light"><i class="fa-regular fa-circle-down"></i></button>
-            <button class="btn text-light"><i class="fa-regular fa-comment"></i></button>
-          </div> -->
+            <button id="commentbutton" class="btn text-light"><i class="fa-regular fa-comment"></i></button>
+          </div>
+
+          <!-- Comment Section -->
+          <div class="comments rounded p-2 ">
+
+            <!-- Comment by user -->
+            <div class="usercomment ms-2 my-1">
+              <img src="images/user.png" class="rounded-circle" width="40" height="40">
+              <span class="ms-2 font-monospace">
+                Catperson
+                <div class="comment ms-5 me-2">
+                  Comments will appear here
+                </div>
+              </span>
+            </div>
+            <hr>
+            <div class="usercomment ms-2 my-1">
+              <img src="images/user.png" class="rounded-circle" width="40" height="40">
+              <input type="text" class="ms-2 me-2" style="width: 860px;" placeholder="Write comment..." />
+              <div class="button-group mt-1 me-2 text-end">
+                <button type="button" class="cancel-button btn btn-info btn-sm text-light"> Comment</button>
+              </div>
+            </div>
+          </div>
         </div>
+
       </div>
     </div>
 
@@ -244,7 +286,7 @@ if (!isset($_SESSION['user_id'])) {
       createButton.classList.toggle('hidden');
     }
 
-    createButton.addEventListener('click', function(event) {
+    createButton.addEventListener('click', function (event) {
       event.preventDefault(); // Prevent the default form submission behavior
       togglePostForm();
     });

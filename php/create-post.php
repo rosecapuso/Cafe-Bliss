@@ -9,8 +9,11 @@ if (isset($_POST['create'])) {
     echo "empty post";
   } else {
     $content = trim(htmlspecialchars($_POST['new_post']));
-    $sql = $conn->prepare('INSERT INTO post(post_content, user_id, post_date) VALUES(?,?,NOW())');
-    $sql->bind_param('ss', $content, $_SESSION['user_id']);
+    $isanonymous = isset($_POST['isanonymous']) ? 1 : 0;
+    $sql = $conn->prepare('INSERT INTO post(post_content, user_id, isanonymous, post_date) VALUES (?, ?, ?, NOW())');
+    
+    $sql->bind_param('sii', $content, $_SESSION['user_id'], $isanonymous);
+
     if ($sql->execute()) {
       echo "post created successfully";
       header("Location: $redirect_url");
