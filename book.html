@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+   <link
+    href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Pacifico&display=swap"
+    rel="stylesheet">
+  <title>Document</title>
+</head>
+
+<body>
+  <section class="booking">
+  <fieldset>
+    <div class="book_head">
+      <img src="icons/open-book.png" alt="Book icon">
+      <h2>Book a Table!</h2>
+    </div>
+
+    <form>
+  <div class="entry">
+    <input type="text" name="Name" placeholder="Full Name" required>
+  </div>
+
+  <div class="entry">
+    <input type="email" name="Email" placeholder="Email Address" required>
+  </div>
+
+  <div class="date_time">
+    <input type="date" name="Date" placeholder="Date" required>
+    <input type="time" name="Time" placeholder="Time" required>
+  </div>
+
+  <div class="entry">
+    <select name="Guests" required>
+      <option value="" disabled selected hidden>No. of Guests</option>
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5">5</option>
+      <option value="6">6</option>
+      <option value="7">7</option>
+      <option value="8">8</option>
+    </select>
+  </div>
+
+  <div class="entry">
+    <textarea placeholder="Message"></textarea>
+  </div>
+
+  <button type="submit" class="book_btn">RESERVE</button>
+</form>
+
+  </fieldset>
+</section>
+</body>
+
+</html>

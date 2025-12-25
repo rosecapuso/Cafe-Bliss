@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Bliss - Fresh Coffee, Fresh Start</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@100..900&family=Nunito:wght@200..1000&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightbox2@2.11.5/dist/css/lightbox.min.css">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="header">
+    <div class="container">
+      <div class="header-item phone"><i class="fa-solid fa-phone me-2"></i> +977-98XXXXXXX</div>
+      <div class="header-item hours">Opens 9am - 9pm</div>
+      <div class="header-item socials">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#"><img src="logo.png" class="logo me-2">Café Bliss</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#training">Training</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section id="slider">
+    <div class="swiper mySwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <img src="slide1.png" alt="Slide 1" class="slider-img">
+        </div>
+        <div class="swiper-slide">
+          <img src="slide2.png" alt="Slide 2" class="slider-img">
+          <div class="slide-overlay">
+            <h2>Relax and Unwind</h2>
+            <p>PEACEFUL AMBIANCE COFFEE BREAK</p>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <img src="slide3.png" alt="Slide 3" class="slider-img">
+        </div>
+        <div class="swiper-slide">
+          <img src="slide4.png" alt="Slide 4" class="slider-img">
+          <div class="slide-overlay">
+            <h2>Freshly Baked Pastries</h2>
+            <p>MADE WITH LOVE & BEST INGREDIENTS</p>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <img src="slide5.jpg" alt="Slide 5" class="slider-img">
+        </div>
+        <div class="swiper-slide">
+          <img src="slide6.png" alt="Slide 6" class="slider-img">
+        </div>
+      </div>
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+    </div>
+  </section>
+
+  <div class="intro">
+    <div class="intro_text">
+      <h2>Fresh Coffee<br>Fresh Start</h2>
+      <p>"Welcome to Café Bliss, where every cup is brewed with love and every bite tells a story."</p>
+    </div>
+    <div class="image">
+      <img src="cafe.jpg" class="intro_img" alt="Cafe Interior">
+    </div>
+  </div>
+
+  <section class="gallery" id="menu">
+    <h2 class="section-title">Our Menu</h2>
+    <div class="gallery-grid">
+      <a href="images/image1.jpg" data-lightbox="menu" data-title="Espresso"><img src="images/image1.jpg"><span>Espresso</span></a>
+      <a href="images/image2.jpg" data-lightbox="menu" data-title="Cappuccino"><img src="images/image2.jpg"><span>Cappuccino</span></a>
+      <a href="images/image3.jpg" data-lightbox="menu" data-title="Latte"><img src="images/image3.jpg"><span>Latte</span></a>
+      <a href="images/image4.jpg" data-lightbox="menu" data-title="Hot Chocolate"><img src="images/image4.jpg"><span>Hot Chocolate</span></a>
+      <a href="images/image5.jpg" data-lightbox="menu" data-title="Cheesecake"><img src="images/image5.jpg"><span>Cheesecake</span></a>
+      <a href="images/image6.jpg" data-lightbox="menu" data-title="Croissant"><img src="images/image6.jpg"><span>Croissant</span></a>
+      <a href="images/image7.jpg" data-lightbox="menu" data-title="Chocolate Mousse"><img src="images/image7.jpg"><span>Choc Mousse</span></a>
+      <a href="images/image8.webp" data-lightbox="menu" data-title="Tiramisu"><img src="images/image8.webp"><span>Tiramisu</span></a>
+    </div>
+  </section>
+
+  <section class="booking">
+    <fieldset>
+      <h2 class="form-title">Book a Table!</h2>
+      <form>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <div class="date_time">
+          <input id="date" type="text" placeholder="Date" required>
+          <input id="time" type="text" placeholder="Time" required>
+        </div>
+        <select required>
+          <option value="" disabled selected>No. of Guests</option>
+          <option value="1">1 Person</option>
+          <option value="2">2 People</option>
+          <option value="4">4 People</option>
+          <option value="8">8 People</option>
+        </select>
+        <textarea placeholder="Message"></textarea>
+        <button type="submit" class="book_btn">RESERVE</button>
+      </form>
+    </fieldset>
+  </section>
+
+  <section class="training" id="training">
+    <h2 class="section-title text-white">Join Our Trainings!</h2>
+    <div class="training_cards">
+      <div class="card">
+        <img src="images/image11.webp" alt="Latte Art">
+        <h3>Latte Art Workshop</h3>
+        <p>Master the skill of beautiful patterns.</p>
+      </div>
+      <div class="card">
+        <img src="images/image10.jpg" alt="Baking">
+        <h3>Baking Basics</h3>
+        <p>Discover the art of fresh baking.</p>
+      </div>
+      <div class="card">
+        <img src="images/image12.avif" alt="Recipes">
+        <h3>Master Coffee Recipes</h3>
+        <p>Dive into recipes for café classics.</p>
+      </div>
+    </div>
+    <button class="training_btn">SIGN UP NOW!</button>
+  </section>
+
+  <footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h2 class="footer-logo">Café Bliss</h2>
+        <p>Your daily dose of happiness, brewed with love and served with a smile.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Our Menu</a></li>
+          <li><a href="#training">Training</a></li>
+          <li><a href="#contact">Book a Table</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact Us</h3>
+        <p><i class="fa-solid fa-location-dot me-2"></i> Kathmandu, Nepal</p>
+        <p><i class="fa-solid fa-phone me-2"></i> +977-98XXXXXXX</p>
+        <p><i class="fa-solid fa-envelope me-2"></i> info@cafebliss.com</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Follow Us</h3>
+        <div class="footer-socials">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Café Bliss. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lightbox2@2.11.5/dist/js/lightbox.min.js"></script>
+
+  <script>
+    const swiper = new Swiper(".mySwiper", {
+      loop: true,
+      autoplay: { delay: 3000, disableOnInteraction: false },
+      pagination: { el: ".swiper-pagination", clickable: true },
+      navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+    });
+    flatpickr("#date", { dateFormat: "m/d/Y" });
+    flatpickr("#time", { enableTime: true, noCalendar: true, dateFormat: "h:i K" });
+  </script>
+</body>
+</html>
